@@ -34,6 +34,8 @@ def cases():
         ("T8", "Edge case: disc-crop option", "Normal photo scored with the 'Optic-disc crop' canvas", dict(fundus=S / fn["fundus"], itype="Optic-disc crop"), None),
         ("T9", "Error case: empty request", "No inputs at all", dict(), "Provide at least one input"),
         ("T10", "Error case: wrong OCT file", "A Python file uploaded as the OCT volume", dict(oct=ROOT / "scripts/http_smoke.py"), "npy"),
+        ("T11", "Error case: implausible clinical value", "Clinical record with IOP typed as 0", dict(clin=["62", "Male", None, None, None, None, "0", None, None]), "plausible range"),
+        ("T12", "Clinical values, partly filled", "Only age and IOP typed; the rest left empty", dict(clin=["62", None, None, None, None, None, "17", None, None]), None),
     ]
     if PAPILA_RAW.exists():
         c.insert(7, ("T7b", "Edge case: raw camera photo", "Full-resolution PAPILA photo RET002OD.jpg (2576 x 1934), auto-cropped", dict(fundus=PAPILA_RAW, eye="OD"), None))
@@ -60,9 +62,8 @@ def main():
             raw, ok, err = None, False, f"{type(e).__name__}: {e}"
         secs = time.perf_counter() - t
         text = json.dumps(raw) if raw else (err or "")
-        passed = (expect is None or expect in text) if (ok or cid.startswith("T9") or cid.startswith("T10")) else False
-        if not ok and not (cid in ("T9", "T10")):
-            passed = False
+        error_case = feat.startswith("Error case")   # an error case passes only when it fails with the expected message
+        passed = (expect is None or expect in text) and (ok != error_case)
         res.append({"id": cid, "feature": feat, "description": desc,
                     "input": {k: (Path(v).name if k in ("fundus", "oct") else v) for k, v in inp.items()},
                     "seconds": round(secs, 2), "ok": ok, "passed": bool(passed), "expect": expect,

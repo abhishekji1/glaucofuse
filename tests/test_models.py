@@ -77,3 +77,14 @@ def test_rnfl_biomarkers_ring():
     disc = ((yy - 32) ** 2 + (xx - 32) ** 2 < 36).astype(np.float32)
     o = P.rnfl_biomarkers(tmap, disc, "OD")
     assert abs(o["rnfl_global"] - 100) < 1e-3 and o["SI_asym"] < 1e-3 and o["disc_found"]
+
+
+def test_parse_number_empty_means_unknown():
+    import pytest
+    from app.guard import parse_number
+    assert parse_number(None, "IOP") is None and parse_number("", "IOP") is None and parse_number("  ", "Age") is None
+    assert parse_number("17", "IOP") == 17.0 and parse_number("23,86", "Axial length") == 23.86
+    assert parse_number(-0.5, "Cylinder") == -0.5
+    for bad, name in (("abc", "IOP"), ("0", "IOP"), ("900", "Central corneal thickness"), ("181", "Axis")):
+        with pytest.raises(ValueError):
+            parse_number(bad, name)

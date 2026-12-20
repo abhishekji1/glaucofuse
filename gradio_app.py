@@ -22,12 +22,13 @@ import numpy as np
 import torch
 
 from app.guard import MAX_IMAGE_MB, MAX_OCT_MB, RateLimiter, check_size, client_ip
+from app.guard import parse_number as _num
 from glaucofuse import models as M
 from glaucofuse.bundle import BUNDLE_NAME, RETFOUND_NAME
 from glaucofuse.pipeline import GlaucoFuse
 
 HERE = Path(__file__).resolve().parent
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 WEIGHTS_REPO = os.getenv("WEIGHTS_REPO", "abhishek-1-gglacc/glaucofuse-weights")
 USE_GPU = os.getenv("USE_GPU", "0") == "1"
 torch.set_num_threads(int(os.getenv("TORCH_THREADS", str(min(4, os.cpu_count() or 2)))))
@@ -69,11 +70,6 @@ def _run(**kw):
     return GF_CPU.predict(**kw), "CPU"
 
 
-def _num(v):
-    try:
-        return None if v is None or v == "" or (isinstance(v, float) and np.isnan(v)) else float(v)
-    except (TypeError, ValueError):
-        return None
 
 
 def _rnfl_figure(tmap, disc):
@@ -130,10 +126,11 @@ def analyse(fundus, image_type, oct_file, eye, age, sex, sphere, cylinder, axis,
         check_size(oct_path, MAX_OCT_MB, "OCT volume")
         if oct_path and not str(oct_path).lower().endswith(".npy"):
             raise ValueError("The OCT volume must be a .npy file (B-scans x depth x A-scans).")
-        clinical = {"age": _num(age), "gender": {"Male": 0.0, "Female": 1.0}.get(sex), "dioptre_1": _num(sphere),
-                    "dioptre_2": _num(cylinder), "astigmatism": _num(axis),
-                    "phakic_pseudophakic": {"Phakic": 0.0, "Pseudophakic": 1.0}.get(lens),
-                    "iop": _num(iop), "pachymetry": _num(cct), "axial_length": _num(axl)}
+        clinical = {"age": _num(age, "Age"), "gender": {"Male": 0.0, "Female": 1.0}.get(sex),
+                    "dioptre_1": _num(sphere, "Refraction sphere"), "dioptre_2": _num(cylinder, "Cylinder"),
+                    "astigmatism": _num(axis, "Axis"), "phakic_pseudophakic": {"Phakic": 0.0, "Pseudophakic": 1.0}.get(lens),
+                    "iop": _num(iop, "IOP"), "pachymetry": _num(cct, "Central corneal thickness"),
+                    "axial_length": _num(axl, "Axial length")}
         r, where = _run(fundus=fundus, oct_volume=oct_path, clinical=clinical, eye=None if eye == "Auto" else eye,
                         disc_crop=image_type == "Optic-disc crop")
     except ValueError as e:
@@ -157,7 +154,8 @@ def status():
 S = HERE / "samples"
 EX_CLIN = json.loads((S / "samples.json").read_text(encoding="utf-8")) if (S / "samples.json").exists() else []
 EXAMPLES = [[str(S / e["fundus"]) if e.get("fundus") else None, "Full fundus photo",
-             str(S / e["oct"]) if e.get("oct") else None, e.get("eye", "Auto"), *e.get("clinical", [None] * 9)] for e in EX_CLIN]
+             str(S / e["oct"]) if e.get("oct") else None, e.get("eye", "Auto"),
+             *[f"{v:g}" if isinstance(v, (int, float)) else v for v in e.get("clinical", [None] * 9)]] for e in EX_CLIN]
 
 INTRO = """# GlaucoFuse — anatomy-grounded gated fusion for glaucoma detection
 Upload **any subset** of a colour fundus photo, an OCT optic-nerve-head volume and clinical values. One gated network
@@ -173,20 +171,20 @@ with gr.Blocks(title="GlaucoFuse — glaucoma detection") as demo:
             image_type = gr.Radio(["Full fundus photo", "Optic-disc crop"], value="Full fundus photo", label="Image type")
             oct_file = gr.File(label="OCT volume, .npy (optional; Cirrus ONH cube, 64 x 128 x 64)", file_types=[".npy"])
             eye = gr.Radio(["Auto", "OD", "OS"], value="Auto", label="Eye (OD = right, OS = left)")
-            with gr.Accordion("Clinical values (optional)", open=False):
+            with gr.Accordion("Clinical values (optional; leave a field empty if unknown)", open=False):
                 with gr.Row():
-                    age = gr.Number(label="Age (years)", precision=0)
+                    age = gr.Textbox(label="Age (years)", placeholder="e.g. 62 (empty = unknown)")
                     sex = gr.Radio(["Male", "Female"], label="Sex")
                 with gr.Row():
-                    sphere = gr.Number(label="Refraction sphere (D)")
-                    cylinder = gr.Number(label="Cylinder (D)")
-                    axis = gr.Number(label="Axis (deg)")
+                    sphere = gr.Textbox(label="Refraction sphere (D)", placeholder="e.g. -1.25")
+                    cylinder = gr.Textbox(label="Cylinder (D)", placeholder="e.g. -0.5")
+                    axis = gr.Textbox(label="Axis (deg)", placeholder="0 to 180")
                 with gr.Row():
                     lens = gr.Radio(["Phakic", "Pseudophakic"], label="Lens status")
-                    iop = gr.Number(label="IOP (mmHg)")
+                    iop = gr.Textbox(label="IOP (mmHg)", placeholder="e.g. 17")
                 with gr.Row():
-                    cct = gr.Number(label="Central corneal thickness (um)")
-                    axl = gr.Number(label="Axial length (mm)")
+                    cct = gr.Textbox(label="Central corneal thickness (um)", placeholder="e.g. 540")
+                    axl = gr.Textbox(label="Axial length (mm)", placeholder="e.g. 23.5")
             btn = gr.Button("Analyse", variant="primary")
         with gr.Column(scale=1):
             verdict = gr.Label(label="Glaucoma probability", num_top_classes=2)

@@ -1,6 +1,7 @@
-"""Abuse limits for the public Space: per-visitor sliding-window rate limit and upload caps (in memory)."""
+"""Abuse limits for the public Space: per-visitor sliding-window rate limit and upload caps (in memory), and clinical-value parsing."""
 from __future__ import annotations
 
+import math
 import os
 import threading
 import time
@@ -51,3 +52,26 @@ class RateLimiter:
 def check_size(path: str | None, max_mb: float, what: str) -> None:
     if path and os.path.getsize(path) > max_mb * 1024 * 1024:
         raise ValueError(f"The {what} is larger than {max_mb:g} MB.")
+
+
+# Plausible range per clinical field; outside it the request is refused rather than scored.
+CLIN_RANGE = {"Age": (1, 110), "Refraction sphere": (-30, 30), "Cylinder": (-15, 15), "Axis": (0, 180),
+              "IOP": (1, 80), "Central corneal thickness": (350, 750), "Axial length": (15, 35)}
+
+
+def parse_number(v, name=None):
+    """Clinical inputs are text boxes: empty means unknown (imputed). Gradio Number boxes send 0 for an empty
+    field once they are shown, which would score a missing IOP or axial length as 0."""
+    if v is None or (isinstance(v, float) and math.isnan(v)):
+        return None
+    t = str(v).strip().replace(",", ".")
+    if t == "":
+        return None
+    try:
+        x = float(t)
+    except ValueError:
+        raise ValueError(f"{name or 'Clinical value'}: '{v}' is not a number. Leave it empty if unknown.") from None
+    lo, hi = CLIN_RANGE.get(name, (-math.inf, math.inf))
+    if not (lo <= x <= hi) or not math.isfinite(x):
+        raise ValueError(f"{name}: {x:g} is outside the plausible range {lo:g} to {hi:g}. Leave it empty if unknown.")
+    return x
