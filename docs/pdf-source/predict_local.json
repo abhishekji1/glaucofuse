@@ -1,0 +1,31 @@
+{
+  "base_url": "http://127.0.0.1:7861/",
+  "when": "2026-12-21 03:16",
+  "sequential": {
+    "clinical": {
+      "n": 5,
+      "wall_median_s": 0.78,
+      "wall_max_s": 0.88,
+      "model_median_s": 0.01
+    },
+    "fundus": {
+      "n": 5,
+      "wall_median_s": 3.62,
+      "wall_max_s": 4.09,
+      "model_median_s": 2.13
+    },
+    "oct": {
+      "n": 2,
+      "wall_median_s": 58.19,
+      "wall_max_s": 58.65,
+      "model_median_s": 56.56
+    }
+  },
+  "burst": {
+    "users": 4,
+    "total_s": 8.77,
+    "slowest_s": 7.35,
+    "fastest_s": 5.01,
+    "errors": 0
+  }
+}

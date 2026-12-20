@@ -76,10 +76,10 @@ def _rnfl_figure(tmap, disc):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(figsize=(4.2, 3.6), dpi=110)
+    fig, ax = plt.subplots(figsize=(3.8, 3.4), dpi=110)
     im = ax.imshow(tmap, cmap="turbo", vmin=0, vmax=180)
     ax.contour(disc, levels=[0.5], colors="white", linewidths=1)
-    ax.set_title("Predicted RNFL thickness (um)", fontsize=10); ax.axis("off")
+    ax.set_title("RNFL thickness (um)", fontsize=9); ax.axis("off")
     fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04); fig.tight_layout()
     fig.canvas.draw(); arr = np.asarray(fig.canvas.buffer_rgba())[..., :3].copy(); plt.close(fig)
     return arr

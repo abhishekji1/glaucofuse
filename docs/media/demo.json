@@ -1,0 +1,32 @@
+{
+  "base_url": "https://abhishek-1-gglacc-glaucoma-scan.hf.space",
+  "viewport": {"width": 1280, "height": 720},
+  "headers": {},
+  "blur": [],
+  "step_pause": 0.9,
+  "typing_delay_ms": 45,
+  "target_seconds": [60, 90],
+  "steps": [
+    {"id": "open", "goto": "/", "caption": "GlaucoFuse: glaucoma screening from fundus, OCT and clinical data", "wait": 4},
+    {"id": "upload", "upload": "input[type=file]", "files": ["samples/fundus_glaucoma_PAPILA-286.png"], "caption": "Upload a colour fundus photo", "wait": 3},
+    {"id": "send", "click": {"role": "button", "name": "Analyse"}, "caption": "Analyse: two fundus encoders plus a disc/cup segmenter"},
+    {"id": "answer", "wait_for": {"text": "F1 + F2 + FBM"}, "timeout": 90, "caption": "Probability, gate weights and optic-nerve-head biomarkers", "wait": 5},
+    {"id": "shot-fundus", "screenshot": "result_fundus.png"},
+    {"id": "scroll1", "scroll": "bottom", "caption": "Disc (green) and cup (blue) outlines from the segmenter", "wait": 4},
+    {"id": "scroll2", "scroll": "top", "wait": 1},
+    {"id": "clin", "click": {"text": "Clinical values (optional"}, "caption": "Add the eye's clinical record", "wait": 1.5},
+    {"id": "age", "fill": {"label": "Age (years)"}, "text": "62"},
+    {"id": "iop", "fill": {"label": "IOP (mmHg)"}, "text": "17"},
+    {"id": "cct", "fill": {"label": "Central corneal thickness (um)"}, "text": "491"},
+    {"id": "axl", "fill": {"label": "Axial length (mm)"}, "text": "23.86"},
+    {"id": "send2", "click": {"role": "button", "name": "Analyse"}, "caption": "The clinical branch joins the gated fusion"},
+    {"id": "answer2", "wait_for": {"text": "F1 + F2 + CLIN + FBM"}, "timeout": 90, "caption": "Missing clinical values are imputed and listed", "wait": 6},
+    {"id": "shot-clin", "screenshot": "result_clinical.png"},
+    {"id": "about", "click": {"text": "About the model, data and limits"}, "caption": "Model card: cross-validated AUCs, data, licences and limits", "wait": 2},
+    {"id": "scroll3", "scroll": "bottom", "wait": 5},
+    {"id": "outro", "scroll": "top", "caption": "Try it live: abhishek-1-gglacc-glaucoma-scan.hf.space", "wait": 4}
+  ],
+  "hero": {"from": "upload", "seconds": 15, "speed": 1.0},
+  "gif": {"width": 960, "fps": 10, "max_mb": 5},
+  "mp4": {"width": 1280, "crf": 26}
+}

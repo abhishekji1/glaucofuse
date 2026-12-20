@@ -1,0 +1,24 @@
+{
+  "base_url": "http://127.0.0.1:7861",
+  "headers": {},
+  "ping": {
+    "count": 20,
+    "endpoints": [
+      {"name": "Home page", "method": "GET", "path": "/"},
+      {"name": "Gradio config", "method": "GET", "path": "/config"}
+    ]
+  },
+  "load": {
+    "endpoint": {"name": "Home page", "method": "GET", "path": "/"},
+    "concurrency": [1, 5, 10, 20],
+    "step_seconds": 15,
+    "p95_target_ms": 1000,
+    "max_error_rate": 0.01,
+    "live_max_concurrency": 20
+  },
+  "sleep": {"hf_space": "abhishek-1-gglacc/glaucoma-scan", "token_env": "HF_TOKEN_UNUSED"},
+  "metrics_files": [
+    {"name": "Grand fusion v2.3 (manuscript CV)", "path": "docs/pdf-source/model_metrics.json", "split": "patient-grouped 10-fold OOF"},
+    {"name": "Packaged-vs-research parity", "path": "docs/pdf-source/parity.json", "split": "n=6 images / volumes"}
+  ]
+}

@@ -2,3 +2,8 @@
 gradio==6.9.0
 gradio_client
 pytest
+# documentation, demo and PDF builders (not needed to run the app)
+reportlab
+python-docx
+playwright
+imageio-ffmpeg

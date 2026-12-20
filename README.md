@@ -2,11 +2,19 @@
 
 **One gated network that scores glaucoma from any mix of a fundus photo, an OCT volume and clinical values, and shows the optic-nerve measurements behind its answer.**
 
+[![Live demo](https://img.shields.io/badge/live%20demo-Hugging%20Face%20Space-yellow.svg)](https://abhishek-1-gglacc-glaucoma-scan.hf.space/)
 [![CI](https://github.com/abhishekji1/glaucofuse/actions/workflows/ci.yml/badge.svg)](https://github.com/abhishekji1/glaucofuse/actions/workflows/ci.yml)
+[![live-check](https://github.com/abhishekji1/glaucofuse/actions/workflows/live-check.yml/badge.svg)](https://github.com/abhishekji1/glaucofuse/actions/workflows/live-check.yml)
 [![Licence: MIT (code)](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 ![Weights: non-commercial](https://img.shields.io/badge/weights-CC%20BY--NC%204.0-orange.svg)
 
-This repository is the deployable form of the journal work *"Anatomy-grounded gated fusion for modality-incomplete glaucoma detection from unpaired fundus, OCT and clinical cohorts"* (K. Abhishek, S. Sudha, College of Engineering Guindy, Anna University). Seven research models trained in separate Kaggle notebooks are combined here into one Python package and **one weight file**. The pipeline reproduces the notebooks' outputs: the fundus probabilities are identical to the cached Kaggle values within 2 × 10⁻⁶ (see [Verification](#verification)).
+[![GlaucoFuse demo: fundus photo in, glaucoma probability, gates and cup-to-disc measurements out](docs/media/demo.gif)](https://github.com/abhishekji1/glaucofuse/releases/download/v1.0.1/demo.mp4)
+
+**[Try it live](https://abhishek-1-gglacc-glaucoma-scan.hf.space/)** · **[Watch the full demo (56 s)](https://github.com/abhishekji1/glaucofuse/releases/download/v1.0.1/demo.mp4)** · [User manual and sample tests](https://github.com/abhishekji1/glaucofuse/releases/download/v1.0.1/03_GlaucoFuse_User_Manual_and_Sample_Tests.pdf) · [Performance](https://github.com/abhishekji1/glaucofuse/releases/download/v1.0.1/04_GlaucoFuse_Performance_Metrics.pdf) · [Blueprint](https://github.com/abhishekji1/glaucofuse/releases/download/v1.0.1/01_GlaucoFuse_Project_Blueprint.pdf)
+
+Real output from the live app (sample T3: the PAPILA-286 glaucoma photo with its clinical record): **Glaucoma suspected, probability 0.964**, branches F1 + F2 + CLIN + FBM, about 6 s on the free CPU Space. An OCT volume takes about 45 s.
+
+This repository is the deployable form of the journal work *"Anatomy-grounded gated fusion for modality-incomplete glaucoma detection from unpaired fundus, OCT and clinical cohorts"* (K. Abhishek, S. Sudha, College of Engineering Guindy, Anna University). The research models, trained in separate Kaggle notebooks, are combined here into one Python package and **one weight file**. The pipeline reproduces the notebooks' outputs: the fundus probabilities are identical to the cached Kaggle values within 2 × 10⁻⁶ (see [Verification](#verification)).
 
 > Research prototype. Not a medical device and not for diagnosis.
 
@@ -77,7 +85,7 @@ print(r.probability, r.branches_used, r.fundus_biomarkers["vcdr"])
 | OCT GRU probability | 7.2e-5 |
 | RNFL biomarkers | ≤ 0.008 µm |
 
-`pytest -q tests` runs 11 offline tests (shapes, masks, preprocessing, biomarker geometry, bad inputs) in CI. Three more tests run against the real weights when `GLAUCOFUSE_WEIGHTS` is set.
+`pytest -q tests` runs 12 offline tests (shapes, masks, preprocessing, biomarker geometry, bad inputs, clinical parsing) in CI. Three more tests run against the real weights when `GLAUCOFUSE_WEIGHTS` is set.
 
 ## Repository layout
 
@@ -85,12 +93,13 @@ print(r.probability, r.branches_used, r.fundus_biomarkers["vcdr"])
 glaucofuse/models.py     every network (copied from the notebooks, strict-loadable)
 glaucofuse/pipeline.py   preprocessing, biomarkers, fusion, GlaucoFuse.predict()
 glaucofuse/bundle.py     single-file weight bundle loader
-gradio_app.py            web app (local CPU or Hugging Face ZeroGPU)
+gradio_app.py            web app (local, or the Hugging Face Space; CPU or ZeroGPU)
 app/                     abuse limits, model card text
-scripts/                 build_bundle, validate_parity, pick_samples, http_smoke, deploy_space
+scripts/                 build_bundle, validate_parity, pick_samples, capture_gradio_samples, bench_predict, deploy_space, docs builders
 samples/                 2 PAPILA fundus photos + 2 Maetschke OCT volumes (training-cohort examples)
 tests/                   offline and real-weight tests
 deploy/hf/README.md      Hugging Face Space card
+docs/                    documentation sources, demo media; PDFs are attached to each release
 ```
 
 ## Data, licences and use

@@ -1,0 +1,193 @@
+{
+  "environment": "live",
+  "base_url": "https://abhishek-1-gglacc-glaucoma-scan.hf.space",
+  "measured": "2026-12-20 21:42 UTC",
+  "client": {
+    "os": "Windows 11",
+    "cpus": 8,
+    "python": "3.14.5"
+  },
+  "sleep": {
+    "space": "abhishek-1-gglacc/glaucoma-scan",
+    "stage": "RUNNING",
+    "hardware": "cpu-basic",
+    "sleep_seconds": 172800,
+    "checked": "2026-12-20 21:42 UTC"
+  },
+  "ping": [
+    {
+      "name": "Home page",
+      "path": "/",
+      "method": "GET",
+      "llm": false,
+      "requests": 20,
+      "ok": 20,
+      "first_ms": 1089.4167000078596,
+      "min_ms": 264.1445000190288,
+      "p50_ms": 276.08465000230353,
+      "p95_ms": 334.7005999967229,
+      "p99_ms": 938.4734800056311,
+      "max_ms": 1089.4167000078596,
+      "mean_ms": 315.83241499756696,
+      "errors": []
+    },
+    {
+      "name": "Gradio config",
+      "path": "/config",
+      "method": "GET",
+      "llm": false,
+      "requests": 20,
+      "ok": 20,
+      "first_ms": 1286.7006000014953,
+      "min_ms": 252.29760000365786,
+      "p50_ms": 258.25394998537377,
+      "p95_ms": 526.1356349961721,
+      "p99_ms": 1134.5876070004297,
+      "max_ms": 1286.7006000014953,
+      "mean_ms": 320.5520949952188,
+      "errors": []
+    }
+  ],
+  "load": {
+    "endpoint": "Home page",
+    "path": "/",
+    "p95_target_ms": 1000.0,
+    "max_error_rate": 0.01,
+    "step_seconds": 15.0,
+    "steps": [
+      {
+        "concurrency": 1,
+        "seconds": 15.2,
+        "requests": 51,
+        "rps": 3.36064877443615,
+        "p50_ms": 284.3425000028219,
+        "p95_ms": 296.60889999649953,
+        "p99_ms": 677.6894499926129,
+        "max_ms": 1056.4121999777853,
+        "errors": 0,
+        "rate_limited": 0,
+        "error_rate": 0.0,
+        "passed": true
+      },
+      {
+        "concurrency": 5,
+        "seconds": 15.3,
+        "requests": 242,
+        "rps": 15.81332063945237,
+        "p50_ms": 286.5540499915369,
+        "p95_ms": 348.87307498283917,
+        "p99_ms": 1265.3180480006267,
+        "max_ms": 1332.8241000126582,
+        "errors": 0,
+        "rate_limited": 0,
+        "error_rate": 0.0,
+        "passed": true
+      },
+      {
+        "concurrency": 10,
+        "seconds": 15.3,
+        "requests": 406,
+        "rps": 26.606324048021207,
+        "p50_ms": 345.19055001146626,
+        "p95_ms": 460.1086749971728,
+        "p99_ms": 1359.3467649843644,
+        "max_ms": 1464.7834000061266,
+        "errors": 0,
+        "rate_limited": 0,
+        "error_rate": 0.0,
+        "passed": true
+      },
+      {
+        "concurrency": 20,
+        "seconds": 15.3,
+        "requests": 535,
+        "rps": 35.048300390347435,
+        "p50_ms": 527.6296999945771,
+        "p95_ms": 995.1568699994824,
+        "p99_ms": 1469.5572299999178,
+        "max_ms": 1850.6163000129163,
+        "errors": 0,
+        "rate_limited": 0,
+        "error_rate": 0.0,
+        "passed": true
+      }
+    ],
+    "sustained": {
+      "concurrency": 20,
+      "seconds": 15.3,
+      "requests": 535,
+      "rps": 35.048300390347435,
+      "p50_ms": 527.6296999945771,
+      "p95_ms": 995.1568699994824,
+      "p99_ms": 1469.5572299999178,
+      "max_ms": 1850.6163000129163,
+      "errors": 0,
+      "rate_limited": 0,
+      "error_rate": 0.0,
+      "passed": true
+    },
+    "first_failure": null,
+    "rate_limited": false
+  },
+  "metrics": [
+    {
+      "name": "Grand fusion v2.3 (manuscript CV)",
+      "path": "docs/pdf-source/model_metrics.json",
+      "split": "patient-grouped 10-fold OOF",
+      "modified": "2026-12-20",
+      "values": {
+        "auc.fundus_gated_fusion_SMDG_4586": 0.96,
+        "auc.fundus_without_single_class_sources": 0.898,
+        "auc.oct_gru_1110_volumes": 0.91,
+        "auc.oct_gru_plus_rnfl_biomarkers": 0.925,
+        "auc.papila_fundus_fusion_410_eyes": 0.902,
+        "auc.papila_fundus_plus_clinical": 0.899,
+        "auc.external_KEH_fundus_biomarkers_1544": 0.894,
+        "auc.external_KEH_F1_as_supplied": 0.348,
+        "auc.external_KEH_F1_disc_crop_canvas": 0.801
+      }
+    },
+    {
+      "name": "Packaged-vs-research parity",
+      "path": "docs/pdf-source/parity.json",
+      "split": "n=6 images / volumes",
+      "modified": "2026-12-20",
+      "values": {
+        "n": 6,
+        "fundus_raw.images": 6,
+        "fundus_raw.F1_prob_max_abs_diff": 6.854534149169922e-07,
+        "fundus_raw.F2_prob_max_abs_diff": 1.9073486328125e-06,
+        "fundus_raw.F1_feature_min_cosine": 0.9999999403953552,
+        "fundus_raw.F2_feature_min_cosine": 0.9999999403953552,
+        "fundus_autocrop.images": 6,
+        "fundus_autocrop.F1_prob_max_abs_diff": 6.854534149169922e-07,
+        "fundus_autocrop.F2_prob_max_abs_diff": 1.9073486328125e-06,
+        "fundus_autocrop.F1_feature_min_cosine": 0.9999999403953552,
+        "fundus_autocrop.F2_feature_min_cosine": 0.9999999403953552,
+        "fundus_biomarkers.vcdr.median_abs_diff": 0.0,
+        "fundus_biomarkers.vcdr.max_abs_diff": 5.551115123125783e-17,
+        "fundus_biomarkers.acdr.median_abs_diff": 0.00015440008773578984,
+        "fundus_biomarkers.acdr.max_abs_diff": 0.00023733277238444095,
+        "fundus_biomarkers.rdr.median_abs_diff": 5.551115123125783e-17,
+        "fundus_biomarkers.rdr.max_abs_diff": 0.004081632653061273,
+        "fundus_biomarkers.rim_I.median_abs_diff": 0.00021893476910619936,
+        "fundus_biomarkers.rim_I.max_abs_diff": 0.0002849002849003024,
+        "fundus_biomarkers.rim_S.median_abs_diff": 0.00026525338817696975,
+        "fundus_biomarkers.rim_S.max_abs_diff": 0.0002849002849003579,
+        "fundus_biomarkers.images": 6,
+        "oct_rnfl.volumes": 6,
+        "oct_rnfl.rnfl_global": 0.003215139160161584,
+        "oct_rnfl.rnfl_S": 0.004685285644526971,
+        "oct_rnfl.rnfl_I": 0.00801595214844042,
+        "oct_rnfl.rnfl_N": 0.006782727050776316,
+        "oct_rnfl.rnfl_T": 0.00459315405273486,
+        "oct_rnfl.rnfl_SI_min": 0.004767836914062684,
+        "oct_rnfl.SI_asym": 0.005577498046875462,
+        "oct_retfound.volumes": 6,
+        "oct_retfound.min_slice_cosine": 0.9999992847442627,
+        "oct_retfound.max_abs_diff": 0.017880916595458984,
+        "oct_retfound.gru_prob_max_abs_diff": 7.176399230957031e-05
+      }
+    }
+  ]
+}

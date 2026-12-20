@@ -1,0 +1,724 @@
+{
+  "base_url": "http://127.0.0.1:7861/",
+  "when": "2026-12-21 03:31",
+  "status": {
+    "status": "ok",
+    "app_version": "1.0.1",
+    "model": "grand fusion v2.3",
+    "branches": [
+      "F1",
+      "F2",
+      "OCT",
+      "CLIN",
+      "FBM",
+      "OBM"
+    ],
+    "gpu": false,
+    "load_seconds": 17.0
+  },
+  "results": [
+    {
+      "id": "T1",
+      "feature": "Fundus photo only",
+      "description": "PAPILA glaucoma eye (SMDG format)",
+      "input": {
+        "fundus": "fundus_glaucoma_PAPILA-286.png",
+        "eye": "OS"
+      },
+      "seconds": 2.97,
+      "ok": true,
+      "passed": true,
+      "expect": "Glaucoma suspected",
+      "output": {
+        "probability": 0.7494072318077087,
+        "label": "Glaucoma suspected",
+        "threshold": 0.5,
+        "branches_used": [
+          "F1",
+          "F2",
+          "FBM"
+        ],
+        "gates": {
+          "F1": 0.5990414619445801,
+          "F2": 0.47960084676742554,
+          "FBM": 0.24783898890018463
+        },
+        "branch_probabilities": {
+          "F1": 0.6689119935035706,
+          "F2": 0.6947148442268372
+        },
+        "device": "CPU",
+        "timings_ms": {
+          "fundus_encoders": 436.6,
+          "disc_cup_segmentation": 1139.8,
+          "fusion": 2.1,
+          "total": 1578.6
+        },
+        "fundus_biomarkers": {
+          "vcdr": 0.6796875,
+          "hcdr": 0.6639344262295082,
+          "acdr": 0.4493119452813289,
+          "rdr": 0.112,
+          "rim_I": 0.1398222222222222,
+          "rim_S": 0.1865777777777778,
+          "rim_N": 0.18026666666666666,
+          "rim_T": 0.1536888888888889,
+          "isnt_obeyed": 0.0,
+          "disc_area_px": 7952.217346191406,
+          "cup_area_px": 3573.0262451171875,
+          "disc_h_px": 103.0,
+          "disc_w_px": 98.171875,
+          "disc_found": true,
+          "cup_found": true,
+          "laterality": "OS",
+          "laterality_source": "given",
+          "qc_ok": true
+        },
+        "oct_biomarkers": null,
+        "clinical_imputed": null,
+        "warnings": [],
+        "model_version": "grand fusion v2.3",
+        "app_version": "1.0.1"
+      },
+      "error": null
+    },
+    {
+      "id": "T2",
+      "feature": "Fundus photo only",
+      "description": "PAPILA normal eye (SMDG format)",
+      "input": {
+        "fundus": "fundus_normal_PAPILA-239.png",
+        "eye": "OD"
+      },
+      "seconds": 3.21,
+      "ok": true,
+      "passed": true,
+      "expect": "No glaucoma detected",
+      "output": {
+        "probability": 0.06448917835950851,
+        "label": "No glaucoma detected",
+        "threshold": 0.5,
+        "branches_used": [
+          "F1",
+          "F2",
+          "FBM"
+        ],
+        "gates": {
+          "F1": 0.5718302726745605,
+          "F2": 0.5400521755218506,
+          "FBM": 0.27280092239379883
+        },
+        "branch_probabilities": {
+          "F1": 0.20343393087387085,
+          "F2": 0.13498902320861816
+        },
+        "device": "CPU",
+        "timings_ms": {
+          "fundus_encoders": 522.8,
+          "disc_cup_segmentation": 1408.8,
+          "fusion": 2.4,
+          "total": 1934.0
+        },
+        "fundus_biomarkers": {
+          "vcdr": 0.45081967213114754,
+          "hcdr": 0.42857142857142855,
+          "acdr": 0.18791319903554485,
+          "rdr": 0.2235294117647059,
+          "rim_I": 0.24801742919389988,
+          "rim_S": 0.3037037037037038,
+          "rim_N": 0.3263616557734205,
+          "rim_T": 0.2660566448801744,
+          "isnt_obeyed": 0.0,
+          "disc_area_px": 6356.304931640625,
+          "cup_area_px": 1194.43359375,
+          "disc_h_px": 85.78125,
+          "disc_w_px": 93.515625,
+          "disc_found": true,
+          "cup_found": true,
+          "laterality": "OD",
+          "laterality_source": "given",
+          "qc_ok": true
+        },
+        "oct_biomarkers": null,
+        "clinical_imputed": null,
+        "warnings": [],
+        "model_version": "grand fusion v2.3",
+        "app_version": "1.0.1"
+      },
+      "error": null
+    },
+    {
+      "id": "T3",
+      "feature": "Fundus + clinical",
+      "description": "Glaucoma eye with its PAPILA clinical record",
+      "input": {
+        "fundus": "fundus_glaucoma_PAPILA-286.png",
+        "eye": "OS",
+        "clin": [
+          62.0,
+          "Male",
+          0.25,
+          -0.5,
+          85.0,
+          "Pseudophakic",
+          17.0,
+          491.0,
+          23.86
+        ]
+      },
+      "seconds": 3.2,
+      "ok": true,
+      "passed": true,
+      "expect": "Glaucoma suspected",
+      "output": {
+        "probability": 0.9644401669502258,
+        "label": "Glaucoma suspected",
+        "threshold": 0.5,
+        "branches_used": [
+          "F1",
+          "F2",
+          "CLIN",
+          "FBM"
+        ],
+        "gates": {
+          "F1": 0.6090828776359558,
+          "F2": 0.45463132858276367,
+          "CLIN": 0.4893721640110016,
+          "FBM": 0.22986236214637756
+        },
+        "branch_probabilities": {
+          "F1": 0.6689119935035706,
+          "F2": 0.6947148442268372,
+          "CLIN": 0.6741592288017273
+        },
+        "device": "CPU",
+        "timings_ms": {
+          "fundus_encoders": 453.5,
+          "disc_cup_segmentation": 1383.7,
+          "clinical": 7.3,
+          "fusion": 4.7,
+          "total": 1849.4
+        },
+        "fundus_biomarkers": {
+          "vcdr": 0.6796875,
+          "hcdr": 0.6639344262295082,
+          "acdr": 0.4493119452813289,
+          "rdr": 0.112,
+          "rim_I": 0.1398222222222222,
+          "rim_S": 0.1865777777777778,
+          "rim_N": 0.18026666666666666,
+          "rim_T": 0.1536888888888889,
+          "isnt_obeyed": 0.0,
+          "disc_area_px": 7952.217346191406,
+          "cup_area_px": 3573.0262451171875,
+          "disc_h_px": 103.0,
+          "disc_w_px": 98.171875,
+          "disc_found": true,
+          "cup_found": true,
+          "laterality": "OS",
+          "laterality_source": "given",
+          "qc_ok": true
+        },
+        "oct_biomarkers": null,
+        "clinical_imputed": [],
+        "warnings": [],
+        "model_version": "grand fusion v2.3",
+        "app_version": "1.0.1"
+      },
+      "error": null
+    },
+    {
+      "id": "T4",
+      "feature": "Clinical values only",
+      "description": "Normal eye's clinical record, no images",
+      "input": {
+        "clin": [
+          47.0,
+          "Female",
+          0.5,
+          -0.25,
+          35.0,
+          "Phakic",
+          14.0,
+          558.0,
+          22.33
+        ]
+      },
+      "seconds": 0.73,
+      "ok": true,
+      "passed": true,
+      "expect": "No glaucoma detected",
+      "output": {
+        "probability": 0.07310549914836884,
+        "label": "No glaucoma detected",
+        "threshold": 0.5,
+        "branches_used": [
+          "CLIN"
+        ],
+        "gates": {
+          "CLIN": 0.5812829732894897
+        },
+        "branch_probabilities": {
+          "CLIN": 0.26767879724502563
+        },
+        "device": "CPU",
+        "timings_ms": {
+          "clinical": 3.5,
+          "fusion": 3.9,
+          "total": 7.5
+        },
+        "fundus_biomarkers": {},
+        "oct_biomarkers": null,
+        "clinical_imputed": [
+          "eye_side"
+        ],
+        "warnings": [],
+        "model_version": "grand fusion v2.3",
+        "app_version": "1.0.1"
+      },
+      "error": null
+    },
+    {
+      "id": "T5",
+      "feature": "OCT volume",
+      "description": "Maetschke POAG volume (64 x 128 x 64)",
+      "input": {
+        "oct": "oct_glaucoma_POAG-000171-2008-08-04-OD.npy",
+        "eye": "OD"
+      },
+      "seconds": 50.14,
+      "ok": true,
+      "passed": true,
+      "expect": "Glaucoma suspected",
+      "output": {
+        "probability": 0.9806622266769409,
+        "label": "Glaucoma suspected",
+        "threshold": 0.5,
+        "branches_used": [
+          "OCT",
+          "OBM"
+        ],
+        "gates": {
+          "OCT": 0.5624165534973145,
+          "OBM": 0.37782683968544006
+        },
+        "branch_probabilities": {
+          "OCT": 0.9855347871780396
+        },
+        "device": "CPU",
+        "timings_ms": {
+          "oct_retfound_gru": 47446.2,
+          "oct_rnfl_vol2map": 1216.7,
+          "fusion": 2.6,
+          "total": 48680.3
+        },
+        "fundus_biomarkers": {},
+        "oct_biomarkers": {
+          "rnfl_global": 58.59870910644531,
+          "rnfl_S": 76.94529724121094,
+          "rnfl_I": 52.596641540527344,
+          "rnfl_T": 36.55546569824219,
+          "rnfl_N": 68.29744720458984,
+          "rnfl_SI_min": 41.68260955810547,
+          "SI_asym": 24.348655700683594,
+          "eye": "OD",
+          "eye_source": "given",
+          "disc_found": true,
+          "disc_cy": 31.833333333333332,
+          "disc_cx": 29.020833333333332,
+          "coverage": 1.0
+        },
+        "clinical_imputed": null,
+        "warnings": [],
+        "model_version": "grand fusion v2.3",
+        "app_version": "1.0.1"
+      },
+      "error": null
+    },
+    {
+      "id": "T6",
+      "feature": "OCT volume",
+      "description": "Maetschke normal volume",
+      "input": {
+        "oct": "oct_normal_Normal-000002-2009-10-28-OD.npy",
+        "eye": "OD"
+      },
+      "seconds": 54.51,
+      "ok": true,
+      "passed": true,
+      "expect": "No glaucoma detected",
+      "output": {
+        "probability": 0.07607389986515045,
+        "label": "No glaucoma detected",
+        "threshold": 0.5,
+        "branches_used": [
+          "OCT",
+          "OBM"
+        ],
+        "gates": {
+          "OCT": 0.6665700674057007,
+          "OBM": 0.33572083711624146
+        },
+        "branch_probabilities": {
+          "OCT": 0.010906859301030636
+        },
+        "device": "CPU",
+        "timings_ms": {
+          "oct_retfound_gru": 51799.1,
+          "oct_rnfl_vol2map": 1272.2,
+          "fusion": 4.3,
+          "total": 53089.1
+        },
+        "fundus_biomarkers": {},
+        "oct_biomarkers": {
+          "rnfl_global": 87.27698516845703,
+          "rnfl_S": 112.1030044555664,
+          "rnfl_I": 107.15203857421875,
+          "rnfl_T": 65.11727905273438,
+          "rnfl_N": 64.73563385009766,
+          "rnfl_SI_min": 81.63529968261719,
+          "SI_asym": 4.950965881347656,
+          "eye": "OD",
+          "eye_source": "given",
+          "disc_found": true,
+          "disc_cy": 32.88068181818182,
+          "disc_cx": 28.823863636363637,
+          "coverage": 1.0
+        },
+        "clinical_imputed": null,
+        "warnings": [],
+        "model_version": "grand fusion v2.3",
+        "app_version": "1.0.1"
+      },
+      "error": null
+    },
+    {
+      "id": "T7",
+      "feature": "Edge case: fundus + OCT",
+      "description": "Both modalities together (untested combination, warning expected)",
+      "input": {
+        "fundus": "fundus_glaucoma_PAPILA-286.png",
+        "oct": "oct_glaucoma_POAG-000171-2008-08-04-OD.npy"
+      },
+      "seconds": 56.31,
+      "ok": true,
+      "passed": true,
+      "expect": "untested",
+      "output": {
+        "probability": 0.9728453159332275,
+        "label": "Glaucoma suspected",
+        "threshold": 0.5,
+        "branches_used": [
+          "F1",
+          "F2",
+          "OCT",
+          "FBM",
+          "OBM"
+        ],
+        "gates": {
+          "F1": 0.5737133026123047,
+          "F2": 0.4707566201686859,
+          "OCT": 0.5272443294525146,
+          "FBM": 0.26559218764305115,
+          "OBM": 0.4165385365486145
+        },
+        "branch_probabilities": {
+          "F1": 0.6689119935035706,
+          "F2": 0.6947148442268372,
+          "OCT": 0.9855347871780396
+        },
+        "device": "CPU",
+        "timings_ms": {
+          "fundus_encoders": 648.7,
+          "disc_cup_segmentation": 1443.3,
+          "oct_retfound_gru": 50651.3,
+          "oct_rnfl_vol2map": 1329.5,
+          "fusion": 3.8,
+          "total": 54086.7
+        },
+        "fundus_biomarkers": {
+          "vcdr": 0.6796875,
+          "hcdr": 0.6639344262295082,
+          "acdr": 0.4493119452813289,
+          "rdr": 0.112,
+          "rim_I": 0.1398222222222222,
+          "rim_S": 0.1865777777777778,
+          "rim_N": 0.18026666666666666,
+          "rim_T": 0.1536888888888889,
+          "isnt_obeyed": 0.0,
+          "disc_area_px": 7952.217346191406,
+          "cup_area_px": 3573.0262451171875,
+          "disc_h_px": 103.0,
+          "disc_w_px": 98.171875,
+          "disc_found": true,
+          "cup_found": true,
+          "laterality": "OS",
+          "laterality_source": "inferred from disc position",
+          "qc_ok": true
+        },
+        "oct_biomarkers": {
+          "rnfl_global": 58.59870910644531,
+          "rnfl_S": 76.94529724121094,
+          "rnfl_I": 52.596641540527344,
+          "rnfl_T": 36.55546569824219,
+          "rnfl_N": 68.29744720458984,
+          "rnfl_SI_min": 41.68260955810547,
+          "SI_asym": 24.348655700683594,
+          "eye": "OD",
+          "eye_source": "inferred from RNFL hump lean",
+          "disc_found": true,
+          "disc_cy": 31.833333333333332,
+          "disc_cx": 29.020833333333332,
+          "coverage": 1.0
+        },
+        "clinical_imputed": null,
+        "warnings": [
+          "Fundus and OCT were given together. The model was trained on unpaired cohorts, so same-patient fundus + OCT fusion is untested (see the paper's limitations)."
+        ],
+        "model_version": "grand fusion v2.3",
+        "app_version": "1.0.1"
+      },
+      "error": null
+    },
+    {
+      "id": "T7b",
+      "feature": "Edge case: raw camera photo",
+      "description": "Full-resolution PAPILA photo RET002OD.jpg (2576 x 1934), auto-cropped",
+      "input": {
+        "fundus": "RET002OD.jpg",
+        "eye": "OD"
+      },
+      "seconds": 3.77,
+      "ok": true,
+      "passed": true,
+      "expect": null,
+      "output": {
+        "probability": 0.2255585938692093,
+        "label": "No glaucoma detected",
+        "threshold": 0.5,
+        "branches_used": [
+          "F1",
+          "F2",
+          "FBM"
+        ],
+        "gates": {
+          "F1": 0.5853708386421204,
+          "F2": 0.5192628502845764,
+          "FBM": 0.2679170072078705
+        },
+        "branch_probabilities": {
+          "F1": 0.4135242700576782,
+          "F2": 0.4838632345199585
+        },
+        "device": "CPU",
+        "timings_ms": {
+          "fundus_encoders": 1267.0,
+          "disc_cup_segmentation": 1283.1,
+          "fusion": 2.9,
+          "total": 2553.0
+        },
+        "fundus_biomarkers": {
+          "vcdr": 0.5390625,
+          "hcdr": 0.536,
+          "acdr": 0.28706296503720297,
+          "rdr": 0.18972332015810275,
+          "rim_I": 0.2562143170838823,
+          "rim_S": 0.2123847167325429,
+          "rim_N": 0.25015371102327627,
+          "rim_T": 0.21133069828722,
+          "isnt_obeyed": 0.0,
+          "disc_area_px": 9399.424987792969,
+          "cup_area_px": 2698.226806640625,
+          "disc_h_px": 111.0,
+          "disc_w_px": 108.3984375,
+          "disc_found": true,
+          "cup_found": true,
+          "laterality": "OD",
+          "laterality_source": "given",
+          "qc_ok": true
+        },
+        "oct_biomarkers": null,
+        "clinical_imputed": null,
+        "warnings": [],
+        "model_version": "grand fusion v2.3",
+        "app_version": "1.0.1"
+      },
+      "error": null
+    },
+    {
+      "id": "T8",
+      "feature": "Edge case: disc-crop option",
+      "description": "Normal photo scored with the 'Optic-disc crop' canvas",
+      "input": {
+        "fundus": "fundus_normal_PAPILA-239.png",
+        "itype": "Optic-disc crop"
+      },
+      "seconds": 3.53,
+      "ok": true,
+      "passed": true,
+      "expect": null,
+      "output": {
+        "probability": 0.14831328392028809,
+        "label": "No glaucoma detected",
+        "threshold": 0.5,
+        "branches_used": [
+          "F1",
+          "F2",
+          "FBM"
+        ],
+        "gates": {
+          "F1": 0.5703203082084656,
+          "F2": 0.5396607518196106,
+          "FBM": 0.2809470593929291
+        },
+        "branch_probabilities": {
+          "F1": 0.1574755609035492,
+          "F2": 0.24840499460697174
+        },
+        "device": "CPU",
+        "timings_ms": {
+          "fundus_encoders": 519.7,
+          "disc_cup_segmentation": 1680.2,
+          "fusion": 4.2,
+          "total": 2204.3
+        },
+        "fundus_biomarkers": {
+          "vcdr": 0.4552238805970149,
+          "hcdr": 0.4482758620689655,
+          "acdr": 0.19878523800092426,
+          "rdr": 0.21863799283154123,
+          "rim_I": 0.24070091596973317,
+          "rim_S": 0.30378335324571887,
+          "rim_N": null,
+          "rim_T": null,
+          "isnt_obeyed": null,
+          "disc_area_px": 1630.817138671875,
+          "cup_area_px": 324.182373046875,
+          "disc_h_px": 43.96875,
+          "disc_w_px": 47.578125,
+          "disc_found": true,
+          "cup_found": true,
+          "laterality": null,
+          "laterality_source": "unknown (rim N/T and ISNT imputed)",
+          "qc_ok": true
+        },
+        "oct_biomarkers": null,
+        "clinical_imputed": null,
+        "warnings": [],
+        "model_version": "grand fusion v2.3",
+        "app_version": "1.0.1"
+      },
+      "error": null
+    },
+    {
+      "id": "T9",
+      "feature": "Error case: empty request",
+      "description": "No inputs at all",
+      "input": {},
+      "seconds": 0.69,
+      "ok": false,
+      "passed": true,
+      "expect": "Provide at least one input",
+      "output": null,
+      "error": "AppError: Provide at least one input: a fundus photo, an OCT volume or clinical values."
+    },
+    {
+      "id": "T10",
+      "feature": "Error case: wrong OCT file",
+      "description": "A Python file uploaded as the OCT volume",
+      "input": {
+        "oct": "http_smoke.py"
+      },
+      "seconds": 1.16,
+      "ok": false,
+      "passed": true,
+      "expect": "npy",
+      "output": null,
+      "error": "AppError: Invalid file type. Please upload a file that is one of these formats: ['.npy']"
+    },
+    {
+      "id": "T11",
+      "feature": "Error case: implausible clinical value",
+      "description": "Clinical record with IOP typed as 0",
+      "input": {
+        "clin": [
+          "62",
+          "Male",
+          null,
+          null,
+          null,
+          null,
+          "0",
+          null,
+          null
+        ]
+      },
+      "seconds": 0.74,
+      "ok": false,
+      "passed": true,
+      "expect": "plausible range",
+      "output": null,
+      "error": "AppError: IOP: 0 is outside the plausible range 1 to 80. Leave it empty if unknown."
+    },
+    {
+      "id": "T12",
+      "feature": "Clinical values, partly filled",
+      "description": "Only age and IOP typed; the rest left empty",
+      "input": {
+        "clin": [
+          "62",
+          null,
+          null,
+          null,
+          null,
+          null,
+          "17",
+          null,
+          null
+        ]
+      },
+      "seconds": 0.79,
+      "ok": true,
+      "passed": true,
+      "expect": null,
+      "output": {
+        "probability": 0.791568398475647,
+        "label": "Glaucoma suspected",
+        "threshold": 0.5,
+        "branches_used": [
+          "CLIN"
+        ],
+        "gates": {
+          "CLIN": 0.5758344531059265
+        },
+        "branch_probabilities": {
+          "CLIN": 0.6031492948532104
+        },
+        "device": "CPU",
+        "timings_ms": {
+          "clinical": 3.7,
+          "fusion": 3.4,
+          "total": 7.2
+        },
+        "fundus_biomarkers": {},
+        "oct_biomarkers": null,
+        "clinical_imputed": [
+          "gender",
+          "dioptre_1",
+          "dioptre_2",
+          "astigmatism",
+          "phakic_pseudophakic",
+          "pachymetry",
+          "axial_length",
+          "eye_side"
+        ],
+        "warnings": [
+          "8 of 10 clinical values were missing and imputed with training medians."
+        ],
+        "model_version": "grand fusion v2.3",
+        "app_version": "1.0.1"
+      },
+      "error": null
+    }
+  ]
+}

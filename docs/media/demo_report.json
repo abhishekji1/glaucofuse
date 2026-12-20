@@ -1,0 +1,114 @@
+{
+  "recorded_at": "2026-12-20T22:07:07Z",
+  "environment": "live",
+  "base_url": "https://abhishek-1-gglacc-glaucoma-scan.hf.space",
+  "duration_s": 56.1,
+  "hero": {
+    "start_s": 4.3,
+    "seconds": 15.0,
+    "width": 960,
+    "fps": 10,
+    "mb": 1.34
+  },
+  "files": {
+    "demo-poster.png": 492227,
+    "demo.gif": 1342935,
+    "demo.mp4": 1938530,
+    "social-preview.png": 419364
+  },
+  "steps": [
+    {
+      "id": "open",
+      "action": "goto",
+      "t": 0.0
+    },
+    {
+      "id": "upload",
+      "action": "upload",
+      "t": 4.3
+    },
+    {
+      "id": "send",
+      "action": "click",
+      "t": 7.39
+    },
+    {
+      "id": "answer",
+      "action": "wait_for",
+      "t": 8.8
+    },
+    {
+      "id": "shot-fundus",
+      "action": "screenshot",
+      "t": 14.7
+    },
+    {
+      "id": "scroll1",
+      "action": "scroll",
+      "t": 15.72
+    },
+    {
+      "id": "scroll2",
+      "action": "scroll",
+      "t": 20.25
+    },
+    {
+      "id": "clin",
+      "action": "click",
+      "t": 21.89
+    },
+    {
+      "id": "age",
+      "action": "fill",
+      "t": 23.78
+    },
+    {
+      "id": "iop",
+      "action": "fill",
+      "t": 25.24
+    },
+    {
+      "id": "cct",
+      "action": "fill",
+      "t": 26.67
+    },
+    {
+      "id": "axl",
+      "action": "fill",
+      "t": 28.2
+    },
+    {
+      "id": "send2",
+      "action": "click",
+      "t": 29.83
+    },
+    {
+      "id": "answer2",
+      "action": "wait_for",
+      "t": 31.18
+    },
+    {
+      "id": "shot-clin",
+      "action": "screenshot",
+      "t": 38.54
+    },
+    {
+      "id": "about",
+      "action": "click",
+      "t": 39.52
+    },
+    {
+      "id": "scroll3",
+      "action": "scroll",
+      "t": 41.92
+    },
+    {
+      "id": "outro",
+      "action": "scroll",
+      "t": 47.39
+    }
+  ],
+  "warnings": [
+    "full demo is 56 s; the target is 60 to 90 s (adjust waits, pauses or steps)"
+  ]
+}

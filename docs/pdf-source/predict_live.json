@@ -1,0 +1,31 @@
+{
+  "base_url": "https://abhishek-1-gglacc-glaucoma-scan.hf.space/",
+  "when": "2026-12-21 03:18",
+  "sequential": {
+    "clinical": {
+      "n": 5,
+      "wall_median_s": 2.12,
+      "wall_max_s": 2.15,
+      "model_median_s": 0.0
+    },
+    "fundus": {
+      "n": 5,
+      "wall_median_s": 6.11,
+      "wall_max_s": 6.58,
+      "model_median_s": 1.94
+    },
+    "oct": {
+      "n": 2,
+      "wall_median_s": 45.14,
+      "wall_max_s": 45.78,
+      "model_median_s": 39.85
+    }
+  },
+  "burst": {
+    "users": 4,
+    "total_s": 16.05,
+    "slowest_s": 12.49,
+    "fastest_s": 8.36,
+    "errors": 0
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "source": "Manuscript tables, patient-grouped 10-fold out-of-fold cross-validation (not the deployed full-data refit)",
+  "auc": {
+    "fundus_gated_fusion_SMDG_4586": 0.960,
+    "fundus_without_single_class_sources": 0.898,
+    "oct_gru_1110_volumes": 0.910,
+    "oct_gru_plus_rnfl_biomarkers": 0.925,
+    "papila_fundus_fusion_410_eyes": 0.902,
+    "papila_fundus_plus_clinical": 0.899,
+    "external_KEH_fundus_biomarkers_1544": 0.894,
+    "external_KEH_F1_as_supplied": 0.348,
+    "external_KEH_F1_disc_crop_canvas": 0.801
+  }
+}
