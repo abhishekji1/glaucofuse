@@ -22,9 +22,10 @@ import os
 import time
 from pathlib import Path
 
-DEFAULT_INCLUDE = ["app/*.py", "static/*", "samples/*", "gradio_app.py", "requirements.txt", "README.md"]
+DEFAULT_INCLUDE = ["glaucofuse/*.py", "app/*", "samples/*", "gradio_app.py", "requirements.txt"]
 DEFAULT_CARD = "deploy/hf/README.md"
-NEVER = {".git", ".venv", "venv", "__pycache__", "node_modules", ".omni", "Description", ".description"}  # Description: owner-only
+NEVER = {".git", ".venv", "venv", "__pycache__", "node_modules", ".omni", "Description", ".description",  # owner-only
+         ".weights", ".github", "ACCESS.md", ".env", "data"}
 
 
 def collect(folder: Path, patterns: list[str]) -> list[str]:
@@ -75,6 +76,11 @@ def main() -> None:
     if args.dry_run:
         for in_repo, local in files:
             print(f"{in_repo}" + (f"  <- {local.relative_to(args.folder).as_posix()}" if Path(in_repo) != local.relative_to(args.folder) else ""))
+        if args.prune and os.getenv("HF_TOKEN"):   # read-only listing of what --prune would delete
+            from huggingface_hub import HfApi
+            keep = {r for r, _ in files} | {".gitattributes"}
+            stale = [p for p in HfApi(token=os.getenv("HF_TOKEN")).list_repo_files(args.space, repo_type="space") if p not in keep]
+            print("would delete:", ", ".join(stale) or "nothing")
         return
 
     from huggingface_hub import CommitOperationAdd, HfApi

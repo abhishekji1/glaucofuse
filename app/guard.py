@@ -12,14 +12,44 @@ MAX_OCT_MB = float(os.getenv("MAX_OCT_MB", "64"))
 RATE_PER_HOUR = int(os.getenv("RATE_PER_HOUR", "60"))
 
 
+TRUSTED_PROXY_HOPS = int(os.getenv("TRUSTED_PROXY_HOPS", "1"))
+MAX_KEYS = int(os.getenv("RATE_MAX_KEYS", "20000"))
+
+
+_HOP_LOGS = [0]
+
+
+def _log_hops(hops):
+    """First few requests only: log the shape of X-Forwarded-For (no addresses) to confirm TRUSTED_PROXY_HOPS."""
+    if _HOP_LOGS[0] >= 5:
+        return
+    _HOP_LOGS[0] += 1
+    import ipaddress
+
+    def kind(h):
+        try:
+            return "private" if ipaddress.ip_address(h).is_private else "public"
+        except ValueError:
+            return "other"
+    print(f"x-forwarded-for: {len(hops)} hops {[kind(h) for h in hops]}", flush=True)
+
+
 def client_ip(request) -> str:
-    """First X-Forwarded-For hop (HF Spaces sit behind a proxy), else the socket address."""
+    """Visitor address for the rate limit.
+
+    X-Forwarded-For is "client-supplied, ..., hop added by proxy 1, ...". Only the entries appended by our own
+    proxies can be trusted, so take the TRUSTED_PROXY_HOPS-th entry from the right (HF Spaces: 1). The left-most
+    entry is whatever the client sent and must never be used as the key.
+    """
     if request is None:
         return "local"
     h = getattr(request, "headers", {}) or {}
     fwd = h.get("x-forwarded-for") if hasattr(h, "get") else None
     if fwd:
-        return fwd.split(",")[0].strip()
+        hops = [x.strip() for x in fwd.split(",") if x.strip()]
+        _log_hops(hops)
+        if hops:
+            return hops[-min(TRUSTED_PROXY_HOPS, len(hops))]
     c = getattr(request, "client", None)
     return getattr(c, "host", None) or "unknown"
 
@@ -44,9 +74,12 @@ class RateLimiter:
                 wait = int(self.window - (now - q[0])) // 60 + 1
                 raise ValueError(f"Rate limit reached ({self.limit} analyses per hour). Try again in {wait} min.")
             q.append(now)
-            if len(self._hits) > 10_000:
+            if len(self._hits) > MAX_KEYS:   # prune idle keys; if still full, refuse new visitors
                 for k in [k for k, v in self._hits.items() if not v or now - v[-1] > self.window]:
                     del self._hits[k]
+                if len(self._hits) > MAX_KEYS:
+                    del self._hits[key]
+                    raise ValueError("The service is busy. Please try again later.")
 
 
 def check_size(path: str | None, max_mb: float, what: str) -> None:

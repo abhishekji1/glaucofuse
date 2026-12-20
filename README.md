@@ -49,7 +49,7 @@ clinical ───► median impute ─► LightGBM leaves + MLP ─► CLIN ─
 | External KEH (1,544 images), fundus biomarkers | 0.894 |
 | External KEH, F1 as supplied → with the disc-crop "canvas" option | 0.348 → 0.801 |
 
-The deployed checkpoint is the full-data refit (`gated_grand_fulldata.pt`), so the table comes from the cross-validated runs and not from this exact checkpoint. The training cohorts are unpaired (no patient has both fundus and OCT), so **same-patient fundus + OCT fusion is untested**, and the app warns when both are supplied.
+The deployed checkpoint is the full-data refit (`gated_grand_fulldata.pt`), so the table comes from the cross-validated runs and not from this exact checkpoint. The training cohorts are unpaired (no patient has both fundus and OCT), so **same-patient fundus + OCT fusion is untested**, and the app warns when both are supplied. The F1 encoder is also sensitive to JPEG re-compression (the PAPILA-286 sample scores 0.75 as PNG and 0.41 after saving it as JPEG quality 95), so upload original files.
 
 ## Quick start (local)
 
@@ -85,7 +85,7 @@ print(r.probability, r.branches_used, r.fundus_biomarkers["vcdr"])
 | OCT GRU probability | 7.2e-5 |
 | RNFL biomarkers | ≤ 0.008 µm |
 
-`pytest -q tests` runs 12 offline tests (shapes, masks, preprocessing, biomarker geometry, bad inputs, clinical parsing) in CI. Three more tests run against the real weights when `GLAUCOFUSE_WEIGHTS` is set.
+`pytest -q tests` runs 14 offline tests (shapes, masks, preprocessing, biomarker geometry, bad inputs, clinical parsing, upload guards) in CI. Three more tests run against the real weights when `GLAUCOFUSE_WEIGHTS` is set.
 
 ## Repository layout
 

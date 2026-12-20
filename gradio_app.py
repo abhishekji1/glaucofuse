@@ -73,15 +73,14 @@ def _run(**kw):
 
 
 def _rnfl_figure(tmap, disc):
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(figsize=(3.8, 3.4), dpi=110)
+    from matplotlib.figure import Figure   # no pyplot: its global state is shared between worker threads
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+    fig = Figure(figsize=(3.8, 3.4), dpi=110); FigureCanvasAgg(fig); ax = fig.add_subplot(1, 1, 1)
     im = ax.imshow(tmap, cmap="turbo", vmin=0, vmax=180)
     ax.contour(disc, levels=[0.5], colors="white", linewidths=1)
     ax.set_title("RNFL thickness (um)", fontsize=9); ax.axis("off")
     fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04); fig.tight_layout()
-    fig.canvas.draw(); arr = np.asarray(fig.canvas.buffer_rgba())[..., :3].copy(); plt.close(fig)
+    fig.canvas.draw(); arr = np.asarray(fig.canvas.buffer_rgba())[..., :3].copy()
     return arr
 
 
@@ -155,7 +154,8 @@ S = HERE / "samples"
 EX_CLIN = json.loads((S / "samples.json").read_text(encoding="utf-8")) if (S / "samples.json").exists() else []
 EXAMPLES = [[str(S / e["fundus"]) if e.get("fundus") else None, "Full fundus photo",
              str(S / e["oct"]) if e.get("oct") else None, e.get("eye", "Auto"),
-             *[f"{v:g}" if isinstance(v, (int, float)) else v for v in e.get("clinical", [None] * 9)]] for e in EX_CLIN]
+             *[f"{v:g}" if isinstance(v, (int, float)) else ("Unknown" if v is None and i in (1, 5) else v)
+               for i, v in enumerate(e.get("clinical", [None] * 9))]] for e in EX_CLIN]
 
 INTRO = """# GlaucoFuse — anatomy-grounded gated fusion for glaucoma detection
 Upload **any subset** of a colour fundus photo, an OCT optic-nerve-head volume and clinical values. One gated network
@@ -167,20 +167,20 @@ with gr.Blocks(title="GlaucoFuse — glaucoma detection") as demo:
     gr.Markdown(INTRO)
     with gr.Row():
         with gr.Column(scale=1):
-            fundus = gr.Image(label="Colour fundus photo (optional)", type="filepath", height=300)
+            fundus = gr.Image(label="Colour fundus photo (optional)", type="filepath", image_mode=None, height=300)
             image_type = gr.Radio(["Full fundus photo", "Optic-disc crop"], value="Full fundus photo", label="Image type")
             oct_file = gr.File(label="OCT volume, .npy (optional; Cirrus ONH cube, 64 x 128 x 64)", file_types=[".npy"])
             eye = gr.Radio(["Auto", "OD", "OS"], value="Auto", label="Eye (OD = right, OS = left)")
             with gr.Accordion("Clinical values (optional; leave a field empty if unknown)", open=False):
                 with gr.Row():
                     age = gr.Textbox(label="Age (years)", placeholder="e.g. 62 (empty = unknown)")
-                    sex = gr.Radio(["Male", "Female"], label="Sex")
+                    sex = gr.Radio(["Unknown", "Male", "Female"], value="Unknown", label="Sex")
                 with gr.Row():
                     sphere = gr.Textbox(label="Refraction sphere (D)", placeholder="e.g. -1.25")
                     cylinder = gr.Textbox(label="Cylinder (D)", placeholder="e.g. -0.5")
                     axis = gr.Textbox(label="Axis (deg)", placeholder="0 to 180")
                 with gr.Row():
-                    lens = gr.Radio(["Phakic", "Pseudophakic"], label="Lens status")
+                    lens = gr.Radio(["Unknown", "Phakic", "Pseudophakic"], value="Unknown", label="Lens status")
                     iop = gr.Textbox(label="IOP (mmHg)", placeholder="e.g. 17")
                 with gr.Row():
                     cct = gr.Textbox(label="Central corneal thickness (um)", placeholder="e.g. 540")
@@ -204,4 +204,4 @@ with gr.Blocks(title="GlaucoFuse — glaucoma detection") as demo:
     demo.load(status, None, st, api_name="status")
 
 if __name__ == "__main__":
-    demo.queue(default_concurrency_limit=2, max_size=32).launch()   # host/port from GRADIO_SERVER_NAME / GRADIO_SERVER_PORT
+    demo.queue(default_concurrency_limit=2, max_size=32).launch(max_file_size="64mb")   # host/port from GRADIO_SERVER_NAME / GRADIO_SERVER_PORT

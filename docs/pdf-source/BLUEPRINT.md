@@ -167,13 +167,15 @@ The cohorts are unpaired: no patient has both fundus and OCT. A fundus + OCT req
 | Fundus + OCT of the same patient never seen in training | Combined score unvalidated | Warning shown on every such request |
 | OCT on CPU takes about 40 s | Slow for many users | Queue (2 at a time, 32 waiting); GPU hardware if needed |
 | Non-commercial data licences | No commercial use | Stated in README, model card and Space card |
+| F1 sensitive to JPEG re-compression | A re-saved copy can move the score a lot (0.75 → 0.41 on a sample) | Stated in the app and manual; upload originals; robustness training is future work |
+| Abusive uploads (memory) | A crafted wide image or flat OCT cube could exhaust RAM | Size, aspect and per-axis limits (found by the independent review, fixed in 1.0.1) |
 | Full-access token as the Space secret | Wider access than needed | Replace with a read-only token for the weights repo |
 
 # 10. Version history
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0 | 2026-12-20 | First build: package, bundle, app, CI, deployed to the Space |
-| 1.0.1 | 2026-12-21 | Clinical inputs: empty fields no longer sent as 0; range checks; RNFL figure title fixed |
+| 1.0.1 | 2026-12-21 | Clinical inputs: empty fields no longer sent as 0; range checks; RNFL figure title fixed. Independent review fixes: image and OCT memory limits, EXIF rotation, 16-bit images, rate-limit key from the trusted proxy hop, 64 MB upload cap, "Unknown" sex/lens, safer deploy defaults |
 
 # 11. Sources
 - [Hugging Face Spaces overview (hardware)](https://huggingface.co/docs/hub/spaces-overview), checked 2026-12-21

@@ -23,6 +23,8 @@ jobs:
         run: |
           pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cpu
           pip install timm==1.0.27 lightgbm==4.6.0 numpy scipy pillow matplotlib pytest
+      - name: Syntax check of the app and scripts (gradio is not installed here)
+        run: python -m py_compile gradio_app.py app/*.py glaucofuse/*.py scripts/*.py
       - name: Offline tests (random weights; real-weight tests skip without GLAUCOFUSE_WEIGHTS)
         run: pytest -q tests
 
@@ -36,11 +38,11 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: pip install "huggingface_hub>=0.30" python-dotenv
+      - run: pip install "huggingface_hub>=1.0,<3" python-dotenv
       - name: Deploy to the Hugging Face Space
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_SPACE: ${{ vars.HF_SPACE }}
-          HF_HARDWARE: ${{ vars.HF_HARDWARE || 'zero-a10g' }}
+          HF_HARDWARE: ${{ vars.HF_HARDWARE || 'cpu-basic' }}
           DEPLOY_MESSAGE: "CI deploy ${{ github.sha }}"
         run: python scripts/deploy_space.py --space "$HF_SPACE" --hardware "$HF_HARDWARE" --include "glaucofuse/*.py" --include "app/*" --include "samples/*" --include "gradio_app.py" --include "requirements.txt"

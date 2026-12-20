@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 import torch
 import torch.nn.functional as F
-from PIL import Image
+from PIL import Image, ImageOps
 from scipy import ndimage
 
 from . import models as M
@@ -40,8 +40,14 @@ TOTAL_F = _i
 # ============================================================================================
 # Input handling
 # ============================================================================================
+MAX_IMAGE_PIXELS = 40_000_000     # far above any fundus camera; blocks decompression bombs
+MAX_IMAGE_SIDE = 4096             # larger photos are downscaled first (pad-to-square memory stays bounded)
+MAX_ASPECT = 3.0
+Image.MAX_IMAGE_PIXELS = MAX_IMAGE_PIXELS
+
+
 def read_image(data) -> Image.Image:
-    """bytes / path / PIL / ndarray -> RGB PIL image. Raises ValueError on anything undecodable."""
+    """bytes / path / PIL / ndarray -> RGB PIL image. Raises ValueError on anything undecodable or implausible."""
     try:
         if isinstance(data, Image.Image):
             im = data
@@ -51,11 +57,25 @@ def read_image(data) -> Image.Image:
             im = Image.open(io.BytesIO(data))
         else:
             im = Image.open(str(data))
+        w, h = im.size                                    # header only: checked before decoding
+        if w * h > MAX_IMAGE_PIXELS:
+            raise ValueError(f"The fundus image is too large ({w} x {h} pixels).")
         im.load()
-    except Exception as e:  # noqa: BLE001
+        im = ImageOps.exif_transpose(im)                  # phone photos: honour the EXIF rotation tag
+    except ValueError:
+        raise
+    except Exception as e:  # noqa: BLE001  (includes PIL's DecompressionBombError)
         raise ValueError(f"Could not read the fundus image ({type(e).__name__}).") from e
     if min(im.size) < 64:
         raise ValueError("The fundus image is too small (need at least 64 x 64 pixels).")
+    if max(im.size) / min(im.size) > MAX_ASPECT:
+        raise ValueError(f"The fundus image has an implausible shape ({im.size[0]} x {im.size[1]} pixels).")
+    if im.mode in ("I;16", "I;16B", "I;16L", "I;16N", "I", "F"):   # 16-bit / float greyscale: rescale, don't clip
+        a = np.asarray(im, dtype=np.float64)
+        lo, hi = float(np.nanmin(a)), float(np.nanmax(a))
+        im = Image.fromarray(((a - lo) / (hi - lo + 1e-12) * 255).clip(0, 255).astype(np.uint8))
+    if max(im.size) > MAX_IMAGE_SIDE:
+        im = im.copy(); im.thumbnail((MAX_IMAGE_SIDE, MAX_IMAGE_SIDE), Image.BILINEAR)
     return im.convert("RGB")
 
 
@@ -109,10 +129,20 @@ def read_oct_volume(data) -> np.ndarray:
         v = v[..., 0]
     if v.ndim != 3:
         raise ValueError(f"The OCT volume must be 3D (B-scans, depth, A-scans); got shape {tuple(v.shape)}.")
-    if min(v.shape) < 8 or v.size > 64 * 1024 * 1024:
-        raise ValueError(f"Unsupported OCT volume shape {tuple(v.shape)}.")
-    if not np.isfinite(v.astype(np.float32)).all():
-        raise ValueError("The OCT volume contains NaN or infinite values.")
+    b, d, a = v.shape   # bounded per axis so padding to 64 B-scans and float copies stay small
+    if not (8 <= b <= 256 and 8 <= d <= 1024 and 8 <= a <= 1024 and d * a <= 1024 * 256):
+        raise ValueError(f"Unsupported OCT volume shape {tuple(v.shape)}: expected B-scans 8-256, depth and "
+                         "A-scans 8-1024 (for example 64 x 128 x 64).")
+    if v.dtype.kind not in "iuf":
+        raise ValueError(f"Unsupported OCT data type {v.dtype}; use uint8, integer or float values.")
+    if not v.dtype.isnative:
+        v = v.astype(v.dtype.newbyteorder("="))
+    if v.dtype.kind == "f":
+        if not np.isfinite(v).all():
+            raise ValueError("The OCT volume contains NaN or infinite values.")
+        if np.abs(v).max() > 1e6:
+            raise ValueError("The OCT volume values are out of range (expected image intensities).")
+        v = v.astype(np.float32)
     return v
 
 

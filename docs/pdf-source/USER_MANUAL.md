@@ -43,7 +43,7 @@ Upload a colour fundus photo, an OCT optic-nerve-head volume, clinical values, o
 2. Leave "Image type" on **Full fundus photo** for a normal photo of the whole retina.
 3. Press **Analyse**. After about 2 to 6 s you see the probability bar, a report with the branches used and their gate weights, the cup-to-disc measurements, and the disc (green) and cup (blue) outlines.
 
-**Good to know:** photos already in the SMDG format (square, field of view filling the frame) are used as they are. Raw camera photos are cropped to the circular field of view and masked automatically. Set "Eye" when you know it. On Auto the app tries to infer left or right from where the disc sits; when it cannot, the nasal and temporal rim values are imputed and the report says "unknown (rim N/T and ISNT imputed)". Example: the normal sample scores 0.064 with Eye = OD and 0.071 on Auto.
+**Good to know:** upload the original file. Re-saving a photo as JPEG changes the F1 encoder's score noticeably (the PAPILA-286 sample: fused 0.75 as PNG, 0.41 after saving as JPEG quality 95), so avoid screenshots and re-compressed copies. Phone photos are turned upright using their EXIF tag, and 16-bit images are rescaled to 8-bit. Images over 40 megapixels, or with a side ratio above 3:1, are refused; images larger than 4,096 pixels are downscaled. Photos already in the SMDG format (square, field of view filling the frame) are used as they are. Raw camera photos are cropped to the circular field of view and masked automatically. Set "Eye" when you know it. On Auto the app tries to infer left or right from where the disc sits; when it cannot, the nasal and temporal rim values are imputed and the report says "unknown (rim N/T and ISNT imputed)". Example: the normal sample scores 0.064 with Eye = OD and 0.071 on Auto.
 
 ![Fundus result](images/result_fundus.png)
 
@@ -62,7 +62,7 @@ Use this when the image is a tight crop around the optic disc (common in some pu
 ## 3.4 Clinical values
 1. Open "Clinical values (optional; leave a field empty if unknown)".
 2. Type the values you know. Leave the rest empty: they are filled with the training medians and listed in the report as "imputed".
-3. Values outside a plausible range are refused with a message: age 1 to 110, sphere -30 to 30 D, cylinder -15 to 15 D, axis 0 to 180°, IOP 1 to 80 mmHg, corneal thickness 350 to 750 µm, axial length 15 to 35 mm.
+3. Sex and lens status start as "Unknown". Values outside a plausible range are refused with a message: age 1 to 110, sphere -30 to 30 D, cylinder -15 to 15 D, axis 0 to 180°, IOP 1 to 80 mmHg, corneal thickness 350 to 750 µm, axial length 15 to 35 mm.
 
 **Good to know:** the values follow the PAPILA coding. IOP is pneumatic tonometry where available.
 
@@ -101,6 +101,8 @@ Local and live probabilities agree to within 1.8e-6.
 | OCT volume shape (...) differs from the training cohort (64, 128, 64) ... | The cube is not 64 × 128 × 64 | Use Cirrus ONH cubes where possible |
 | n of 10 clinical values were missing and imputed with training medians. | Most of the record is missing | Treat the clinical branch as weak |
 | The OCT volume must be 3D ... / contains NaN or infinite values. | The .npy file is not a usable volume | Export the cube as a 3D uint8 array |
+| The fundus image has an implausible shape / is too large ... | Side ratio above 3:1, or over 40 megapixels | Upload the original fundus photo |
+| Unsupported OCT volume shape / data type ... | Axes outside B-scans 8 to 256, depth and A-scans 8 to 1,024, or a non-numeric type | Export a 3D numeric cube, e.g. 64 × 128 × 64 uint8 |
 | Rate limit reached (60 analyses per hour). Try again in n min. | Too many analyses from one address | Wait, or run it locally |
 | The fundus image / OCT volume is larger than 15 / 64 MB. | Upload cap | Compress the photo or crop the volume |
 

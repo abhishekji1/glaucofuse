@@ -1,6 +1,6 @@
 {
   "base_url": "http://127.0.0.1:7861/",
-  "when": "2026-12-21 03:31",
+  "when": "2026-12-21 04:13",
   "status": {
     "status": "ok",
     "app_version": "1.0.1",
@@ -14,7 +14,7 @@
       "OBM"
     ],
     "gpu": false,
-    "load_seconds": 17.0
+    "load_seconds": 22.0
   },
   "results": [
     {
@@ -25,7 +25,7 @@
         "fundus": "fundus_glaucoma_PAPILA-286.png",
         "eye": "OS"
       },
-      "seconds": 2.97,
+      "seconds": 3.66,
       "ok": true,
       "passed": true,
       "expect": "Glaucoma suspected",
@@ -49,10 +49,10 @@
         },
         "device": "CPU",
         "timings_ms": {
-          "fundus_encoders": 436.6,
-          "disc_cup_segmentation": 1139.8,
-          "fusion": 2.1,
-          "total": 1578.6
+          "fundus_encoders": 1012.7,
+          "disc_cup_segmentation": 1448.0,
+          "fusion": 11.8,
+          "total": 2472.9
         },
         "fundus_biomarkers": {
           "vcdr": 0.6796875,
@@ -90,7 +90,7 @@
         "fundus": "fundus_normal_PAPILA-239.png",
         "eye": "OD"
       },
-      "seconds": 3.21,
+      "seconds": 3.43,
       "ok": true,
       "passed": true,
       "expect": "No glaucoma detected",
@@ -114,10 +114,10 @@
         },
         "device": "CPU",
         "timings_ms": {
-          "fundus_encoders": 522.8,
-          "disc_cup_segmentation": 1408.8,
-          "fusion": 2.4,
-          "total": 1934.0
+          "fundus_encoders": 501.2,
+          "disc_cup_segmentation": 1393.0,
+          "fusion": 3.4,
+          "total": 1897.7
         },
         "fundus_biomarkers": {
           "vcdr": 0.45081967213114754,
@@ -166,7 +166,7 @@
           23.86
         ]
       },
-      "seconds": 3.2,
+      "seconds": 3.24,
       "ok": true,
       "passed": true,
       "expect": "Glaucoma suspected",
@@ -193,11 +193,11 @@
         },
         "device": "CPU",
         "timings_ms": {
-          "fundus_encoders": 453.5,
-          "disc_cup_segmentation": 1383.7,
-          "clinical": 7.3,
-          "fusion": 4.7,
-          "total": 1849.4
+          "fundus_encoders": 519.4,
+          "disc_cup_segmentation": 1344.1,
+          "clinical": 20.6,
+          "fusion": 4.0,
+          "total": 1888.1
         },
         "fundus_biomarkers": {
           "vcdr": 0.6796875,
@@ -244,7 +244,7 @@
           22.33
         ]
       },
-      "seconds": 0.73,
+      "seconds": 0.66,
       "ok": true,
       "passed": true,
       "expect": "No glaucoma detected",
@@ -263,9 +263,9 @@
         },
         "device": "CPU",
         "timings_ms": {
-          "clinical": 3.5,
-          "fusion": 3.9,
-          "total": 7.5
+          "clinical": 3.3,
+          "fusion": 5.1,
+          "total": 8.5
         },
         "fundus_biomarkers": {},
         "oct_biomarkers": null,
@@ -286,7 +286,7 @@
         "oct": "oct_glaucoma_POAG-000171-2008-08-04-OD.npy",
         "eye": "OD"
       },
-      "seconds": 50.14,
+      "seconds": 58.22,
       "ok": true,
       "passed": true,
       "expect": "Glaucoma suspected",
@@ -307,10 +307,10 @@
         },
         "device": "CPU",
         "timings_ms": {
-          "oct_retfound_gru": 47446.2,
-          "oct_rnfl_vol2map": 1216.7,
-          "fusion": 2.6,
-          "total": 48680.3
+          "oct_retfound_gru": 54763.4,
+          "oct_rnfl_vol2map": 1547.0,
+          "fusion": 29.8,
+          "total": 56354.2
         },
         "fundus_biomarkers": {},
         "oct_biomarkers": {
@@ -343,7 +343,7 @@
         "oct": "oct_normal_Normal-000002-2009-10-28-OD.npy",
         "eye": "OD"
       },
-      "seconds": 54.51,
+      "seconds": 64.64,
       "ok": true,
       "passed": true,
       "expect": "No glaucoma detected",
@@ -364,10 +364,10 @@
         },
         "device": "CPU",
         "timings_ms": {
-          "oct_retfound_gru": 51799.1,
-          "oct_rnfl_vol2map": 1272.2,
-          "fusion": 4.3,
-          "total": 53089.1
+          "oct_retfound_gru": 61800.5,
+          "oct_rnfl_vol2map": 1363.5,
+          "fusion": 4.1,
+          "total": 63181.6
         },
         "fundus_biomarkers": {},
         "oct_biomarkers": {
@@ -400,7 +400,7 @@
         "fundus": "fundus_glaucoma_PAPILA-286.png",
         "oct": "oct_glaucoma_POAG-000171-2008-08-04-OD.npy"
       },
-      "seconds": 56.31,
+      "seconds": 77.19,
       "ok": true,
       "passed": true,
       "expect": "untested",
@@ -429,12 +429,12 @@
         },
         "device": "CPU",
         "timings_ms": {
-          "fundus_encoders": 648.7,
-          "disc_cup_segmentation": 1443.3,
-          "oct_retfound_gru": 50651.3,
-          "oct_rnfl_vol2map": 1329.5,
-          "fusion": 3.8,
-          "total": 54086.7
+          "fundus_encoders": 1426.7,
+          "disc_cup_segmentation": 2060.6,
+          "oct_retfound_gru": 68764.6,
+          "oct_rnfl_vol2map": 1880.5,
+          "fusion": 15.6,
+          "total": 74164.1
         },
         "fundus_biomarkers": {
           "vcdr": 0.6796875,
@@ -488,7 +488,7 @@
         "fundus": "RET002OD.jpg",
         "eye": "OD"
       },
-      "seconds": 3.77,
+      "seconds": 24.33,
       "ok": true,
       "passed": true,
       "expect": null,
@@ -512,10 +512,10 @@
         },
         "device": "CPU",
         "timings_ms": {
-          "fundus_encoders": 1267.0,
-          "disc_cup_segmentation": 1283.1,
+          "fundus_encoders": 21197.7,
+          "disc_cup_segmentation": 1461.8,
           "fusion": 2.9,
-          "total": 2553.0
+          "total": 22662.5
         },
         "fundus_biomarkers": {
           "vcdr": 0.5390625,
@@ -553,7 +553,7 @@
         "fundus": "fundus_normal_PAPILA-239.png",
         "itype": "Optic-disc crop"
       },
-      "seconds": 3.53,
+      "seconds": 3.42,
       "ok": true,
       "passed": true,
       "expect": null,
@@ -577,10 +577,10 @@
         },
         "device": "CPU",
         "timings_ms": {
-          "fundus_encoders": 519.7,
-          "disc_cup_segmentation": 1680.2,
-          "fusion": 4.2,
-          "total": 2204.3
+          "fundus_encoders": 562.4,
+          "disc_cup_segmentation": 1265.1,
+          "fusion": 3.4,
+          "total": 1830.9
         },
         "fundus_biomarkers": {
           "vcdr": 0.4552238805970149,
@@ -615,7 +615,7 @@
       "feature": "Error case: empty request",
       "description": "No inputs at all",
       "input": {},
-      "seconds": 0.69,
+      "seconds": 0.91,
       "ok": false,
       "passed": true,
       "expect": "Provide at least one input",
@@ -629,7 +629,7 @@
       "input": {
         "oct": "http_smoke.py"
       },
-      "seconds": 1.16,
+      "seconds": 1.22,
       "ok": false,
       "passed": true,
       "expect": "npy",
@@ -653,7 +653,7 @@
           null
         ]
       },
-      "seconds": 0.74,
+      "seconds": 0.9,
       "ok": false,
       "passed": true,
       "expect": "plausible range",
@@ -677,7 +677,7 @@
           null
         ]
       },
-      "seconds": 0.79,
+      "seconds": 0.83,
       "ok": true,
       "passed": true,
       "expect": null,
@@ -696,9 +696,9 @@
         },
         "device": "CPU",
         "timings_ms": {
-          "clinical": 3.7,
-          "fusion": 3.4,
-          "total": 7.2
+          "clinical": 28.9,
+          "fusion": 3.6,
+          "total": 32.6
         },
         "fundus_biomarkers": {},
         "oct_biomarkers": null,

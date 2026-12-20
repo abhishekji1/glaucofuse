@@ -13,7 +13,7 @@ GlaucoFuse packages the journal model *grand fusion v2.3* ("Anatomy-grounded gat
 | Version | Date | Change | Sections updated |
 |---|---|---|---|
 | 1.0.0 | 2026-12-20 | First build: consolidated package and bundle, Gradio app, tests, CI, deployed to the HF Space | All |
-| 1.0.1 | 2026-12-21 | Clinical inputs are text boxes (empty = unknown; Gradio Number boxes sent 0 for empty fields) with range checks; RNFL figure title fixed; sample tests T11 and T12; performance and latency measured | 4.1, 8, 10, 12, 16 |
+| 1.0.1 | 2026-12-21 | Clinical inputs are text boxes (empty = unknown; Gradio Number boxes sent 0 for empty fields) with range checks; RNFL figure title fixed; sample tests T11 and T12; performance and latency measured; independent-review fixes (image/OCT memory limits, EXIF rotation, 16-bit images, rate-limit key = trusted proxy hop, 64 MB upload cap, Unknown sex/lens, deploy defaults, CI syntax check) | 4.1, 8, 10, 12, 13, 16 |
 
 # 3. Requirements and scope
 Request: study the journal folders (Journal, Journal Version v1 and v2), combine all models into a single file for easier use, and create and deploy the project on GitHub (public) and a website.
@@ -90,6 +90,7 @@ print(r.probability, r.branches_used, r.fundus_biomarkers)
 | `TORCH_THREADS` | CPU threads for torch | no (default min(4, CPUs)) | Space variable `2` |
 | `USE_GPU` | Enable the ZeroGPU path | no | not set (CPU Space) |
 | `RATE_PER_HOUR`, `MAX_IMAGE_MB`, `MAX_OCT_MB` | Abuse limits (60, 15, 64) | no | defaults |
+| `TRUSTED_PROXY_HOPS` | Which X-Forwarded-For entry (from the right) is the visitor | no (default 1) | default |
 
 # 9. LLM providers and fallback
 Not applicable: the app calls no language model.
@@ -106,7 +107,7 @@ Data: SMDG-19 fundus (4,586 hold-out images, 15 sources; Kaggle, licence "other"
 # 12. Testing
 | Suite | What it covers | Result (date) | Mocked or live |
 |---|---|---|---|
-| `tests/test_models.py` (12) | Network shapes, fusion with missing branches, preprocessing, RNFL sectors, clinical parsing | pass, CI and local, 2026-12-21 | random weights |
+| `tests/test_models.py` (14) | Network shapes, fusion with missing branches, preprocessing, RNFL sectors, clinical parsing, proxy-hop rate-limit key, image/OCT input guards | pass, CI and local, 2026-12-21 | random weights |
 | `tests/test_weights.py` (3) | Real bundle loads, end-to-end predictions on the samples | pass locally 2026-12-21 | real weights |
 | `scripts/validate_parity.py` | Package vs research caches | pass (diffs ≤ 1.9e-6) | real |
 | `scripts/capture_gradio_samples.py` (13 cases) | Every feature, edge and error case over HTTP | 13/13 local and live, 2026-12-21 | live |
@@ -142,5 +143,6 @@ python -c "from huggingface_hub import HfApi; HfApi().delete_repo('abhishek-1-gg
 - Fundus + OCT of one patient was never in training; the app warns on that combination.
 - OCT takes about 40 s on CPU; move to ZeroGPU when an account has a free slot.
 - Tight disc crops need the "Optic-disc crop" option.
+- F1 is sensitive to JPEG re-compression (sample: fused 0.75 as PNG, 0.41 as JPEG q95); upload original files.
 - Replace the full-access token in the Space secret with a read-only token.
 - Store the `HF_TOKEN` GitHub secret so that pushes deploy automatically.

@@ -88,3 +88,31 @@ def test_parse_number_empty_means_unknown():
     for bad, name in (("abc", "IOP"), ("0", "IOP"), ("900", "Central corneal thickness"), ("181", "Axis")):
         with pytest.raises(ValueError):
             parse_number(bad, name)
+
+
+def test_client_ip_ignores_spoofed_first_hop():
+    from types import SimpleNamespace
+    from app.guard import client_ip
+    req = SimpleNamespace(headers={"x-forwarded-for": "6.6.6.6, 203.0.113.7"}, client=SimpleNamespace(host="10.0.0.1"))
+    assert client_ip(req) == "203.0.113.7"
+    assert client_ip(SimpleNamespace(headers={}, client=SimpleNamespace(host="198.51.100.2"))) == "198.51.100.2"
+
+
+def test_input_guards():
+    import io
+    import pytest
+    from PIL import Image
+    from glaucofuse.pipeline import read_image, read_oct_volume
+    with pytest.raises(ValueError):
+        read_image(Image.new("RGB", (64, 12000)))                     # pad-to-square memory bomb
+    big = Image.new("RGB", (6000, 4000)); assert max(read_image(big).size) == 4096
+    g16 = Image.fromarray((np.random.rand(128, 128) * 65535).astype(np.uint16))
+    assert (np.asarray(read_image(g16)) == 255).mean() < 0.01        # 16-bit is rescaled, not clipped
+    buf = io.BytesIO(); ex = Image.Exif(); ex[0x0112] = 3
+    x = np.zeros((400, 600, 3), np.uint8); x[:, 90:110] = 255; Image.fromarray(x).save(buf, "JPEG", exif=ex)
+    assert np.argmax(np.asarray(read_image(buf.getvalue()))[..., 0].mean(0)) > 450   # EXIF rotation applied
+    for bad in (np.zeros((8, 8, 1048576), np.uint8), np.zeros((64, 128, 64), np.complex64),
+                np.full((64, 128, 64), 1e38), np.zeros((300, 128, 64), np.uint8)):
+        with pytest.raises(ValueError):
+            read_oct_volume(bad)
+    assert read_oct_volume(np.zeros((64, 128, 64), ">f4")).dtype == np.float32
