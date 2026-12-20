@@ -43,7 +43,7 @@ Upload a colour fundus photo, an OCT optic-nerve-head volume, clinical values, o
 2. Leave "Image type" on **Full fundus photo** for a normal photo of the whole retina.
 3. Press **Analyse**. After about 2 to 6 s you see the probability bar, a report with the branches used and their gate weights, the cup-to-disc measurements, and the disc (green) and cup (blue) outlines.
 
-**Good to know:** photos already in the SMDG format (square, field of view filling the frame) are used as they are. Raw camera photos are cropped to the circular field of view and masked automatically. "Eye" can stay on Auto: the app infers left or right from where the disc sits.
+**Good to know:** photos already in the SMDG format (square, field of view filling the frame) are used as they are. Raw camera photos are cropped to the circular field of view and masked automatically. Set "Eye" when you know it. On Auto the app tries to infer left or right from where the disc sits; when it cannot, the nasal and temporal rim values are imputed and the report says "unknown (rim N/T and ISNT imputed)". Example: the normal sample scores 0.064 with Eye = OD and 0.071 on Auto.
 
 ![Fundus result](images/result_fundus.png)
 
