@@ -1,4 +1,7 @@
-# Runtime (the HF Space installs gradio itself from deploy/hf/README.md sdk_version)
+# Runtime (the HF Space installs gradio itself from deploy/hf/README.md sdk_version).
+# CPU wheels: the Space runs on cpu-basic. For a ZeroGPU Space, drop the two index lines.
+--index-url https://download.pytorch.org/whl/cpu
+--extra-index-url https://pypi.org/simple
 torch==2.11.0
 torchvision==0.26.0
 timm==1.0.27

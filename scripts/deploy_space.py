@@ -64,6 +64,8 @@ def main() -> None:
     ap.add_argument("--include", action="append", help="glob to upload (repeatable); default: common app files")
     ap.add_argument("--card", default=DEFAULT_CARD, help="Space card uploaded as README.md (default: deploy/hf/README.md if present)")
     ap.add_argument("--wait", action="store_true", help="poll until the Space is RUNNING (or errors)")
+    ap.add_argument("--prune", action="store_true", help="delete Space files that are not in the allow-list")
+    ap.add_argument("--var", action="append", default=[], help="Space variable NAME=VALUE (repeatable)")
     ap.add_argument("--dry-run", action="store_true", help="list what would be uploaded, then exit (no network)")
     args = ap.parse_args()
 
@@ -78,11 +80,12 @@ def main() -> None:
     from huggingface_hub import CommitOperationAdd, HfApi
 
     api = HfApi(token=os.getenv("HF_TOKEN") or None)
-    api.create_repo(
-        args.space, repo_type="space", space_sdk=args.sdk,
-        space_hardware=args.hardware if args.sdk != "static" else None,
-        private=args.private, exist_ok=True,
-    )
+    if not api.repo_exists(args.space, repo_type="space"):   # never re-request hardware for an existing Space
+        api.create_repo(
+            args.space, repo_type="space", space_sdk=args.sdk,
+            space_hardware=args.hardware if args.sdk != "static" else None,
+            private=args.private, exist_ok=True,
+        )
     print(f"Space ready: {args.space}")
 
     if args.secrets_from and args.secret_keys:
@@ -102,9 +105,17 @@ def main() -> None:
             else:
                 print(f"WARNING: {key} not found in {args.secrets_from}")
 
+    from huggingface_hub import CommitOperationDelete
+    keep = {r for r, _ in files} | {".gitattributes"}
+    stale = [p for p in api.list_repo_files(args.space, repo_type="space") if p not in keep] if args.prune else []
+    if stale:
+        print(f"Removing files no longer in the allow-list: {', '.join(stale)}")
+    for kv in args.var:
+        k, v = kv.split("=", 1); api.add_space_variable(args.space, k, v); print(f"Variable set: {k}={v}")
     commit = api.create_commit(
         repo_id=args.space, repo_type="space",
-        operations=[CommitOperationAdd(path_in_repo=r, path_or_fileobj=str(f)) for r, f in files],
+        operations=[CommitOperationAdd(path_in_repo=r, path_or_fileobj=str(f)) for r, f in files]
+        + [CommitOperationDelete(path_in_repo=p) for p in stale],
         commit_message=os.getenv("DEPLOY_MESSAGE", "Deploy"),
     )
     print(f"Files: {len(files)} ({', '.join(r for r, _ in files[:8])}{', ...' if len(files) > 8 else ''})")

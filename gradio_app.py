@@ -28,7 +28,7 @@ from glaucofuse.pipeline import GlaucoFuse
 
 HERE = Path(__file__).resolve().parent
 VERSION = "1.0.0"
-WEIGHTS_REPO = os.getenv("WEIGHTS_REPO", "geekyplaystore/glaucofuse-weights")
+WEIGHTS_REPO = os.getenv("WEIGHTS_REPO", "abhishek-1-gglacc/glaucofuse-weights")
 USE_GPU = os.getenv("USE_GPU", "0") == "1"
 torch.set_num_threads(int(os.getenv("TORCH_THREADS", str(min(4, os.cpu_count() or 2)))))
 

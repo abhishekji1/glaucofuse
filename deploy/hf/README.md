@@ -13,4 +13,4 @@ short_description: Gated fusion of fundus, OCT and clinical data for glaucoma
 ---
 
 GlaucoFuse: anatomy-grounded gated fusion for modality-incomplete glaucoma detection (fundus photo, OCT volume, clinical values; any subset).
-Research prototype, not a medical device. Code: https://github.com/abhishekji1/glaucofuse
+Research prototype, not a medical device. Code: https://github.com/abhishekji1/glaucofuse · weights: private model repo
