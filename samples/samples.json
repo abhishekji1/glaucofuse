@@ -1,0 +1,48 @@
+[
+  {
+    "fundus": "fundus_glaucoma_PAPILA-286.png",
+    "eye": "OS",
+    "clinical": [
+      62.0,
+      "Male",
+      0.25,
+      -0.5,
+      85.0,
+      "Pseudophakic",
+      17.0,
+      491.0,
+      23.86
+    ],
+    "label": 1,
+    "source": "PAPILA via SMDG-19 (PAPILA-286)"
+  },
+  {
+    "fundus": "fundus_normal_PAPILA-239.png",
+    "eye": "OD",
+    "clinical": [
+      47.0,
+      "Female",
+      0.5,
+      -0.25,
+      35.0,
+      "Phakic",
+      14.0,
+      558.0,
+      22.33
+    ],
+    "label": 0,
+    "source": "PAPILA via SMDG-19 (PAPILA-239)"
+  },
+  {
+    "oct": "oct_glaucoma_POAG-000171-2008-08-04-OD.npy",
+    "eye": "OD",
+    "label": 1,
+    "source": "Maetschke et al. 2019 (POAG-000171-2008-08-04-OD)"
+  },
+  {
+    "oct": "oct_normal_Normal-000002-2009-10-28-OD.npy",
+    "eye": "OD",
+    "label": 0,
+    "source": "Maetschke et al. 2019 (Normal-000002-2009-10-28-OD)"
+  }
+]

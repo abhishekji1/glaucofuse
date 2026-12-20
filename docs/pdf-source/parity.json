@@ -1,0 +1,57 @@
+{
+  "created": "2026-12-21 00:17:22",
+  "n": 6,
+  "fundus_raw": {
+    "images": 6,
+    "F1_prob_max_abs_diff": 6.854534149169922e-07,
+    "F2_prob_max_abs_diff": 1.9073486328125e-06,
+    "F1_feature_min_cosine": 0.9999999403953552,
+    "F2_feature_min_cosine": 0.9999999403953552
+  },
+  "fundus_autocrop": {
+    "images": 6,
+    "F1_prob_max_abs_diff": 6.854534149169922e-07,
+    "F2_prob_max_abs_diff": 1.9073486328125e-06,
+    "F1_feature_min_cosine": 0.9999999403953552,
+    "F2_feature_min_cosine": 0.9999999403953552
+  },
+  "fundus_biomarkers": {
+    "vcdr": {
+      "median_abs_diff": 0.0,
+      "max_abs_diff": 5.551115123125783e-17
+    },
+    "acdr": {
+      "median_abs_diff": 0.00015440008773578984,
+      "max_abs_diff": 0.00023733277238444095
+    },
+    "rdr": {
+      "median_abs_diff": 5.551115123125783e-17,
+      "max_abs_diff": 0.004081632653061273
+    },
+    "rim_I": {
+      "median_abs_diff": 0.00021893476910619936,
+      "max_abs_diff": 0.0002849002849003024
+    },
+    "rim_S": {
+      "median_abs_diff": 0.00026525338817696975,
+      "max_abs_diff": 0.0002849002849003579
+    },
+    "images": 6
+  },
+  "oct_rnfl": {
+    "volumes": 6,
+    "rnfl_global": 0.003215139160161584,
+    "rnfl_S": 0.004685285644526971,
+    "rnfl_I": 0.00801595214844042,
+    "rnfl_N": 0.006782727050776316,
+    "rnfl_T": 0.00459315405273486,
+    "rnfl_SI_min": 0.004767836914062684,
+    "SI_asym": 0.005577498046875462
+  },
+  "oct_retfound": {
+    "volumes": 6,
+    "min_slice_cosine": 0.9999992847442627,
+    "max_abs_diff": 0.017880916595458984,
+    "gru_prob_max_abs_diff": 7.176399230957031e-05
+  }
+}

@@ -1,0 +1,89 @@
+# Copy to <project>/.github/workflows/live-check.yml. Weekly check that the README's live links still answer.
+# Set the repo variable LIVE_URLS to the health URLs, space separated, for example:
+#   gh variable set LIVE_URLS --body "https://<owner>-<space>.hf.space/ https://<ip-dashed>.sslip.io/api/health"
+# Use the app's own host (*.hf.space), not huggingface.co/spaces/...: that page answers 200 even when the app is broken.
+# A private Space needs the HF_TOKEN secret (already set for ci.yml); it is sent to *.hf.space hosts only.
+# Down: opens (or comments on) one issue titled "Live demo is down". Back up: closes it.
+# A sleeping Space wakes on the request, so the check retries for up to about 5 minutes per URL.
+name: live-check
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: live-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: vars.LIVE_URLS != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check every live URL
+        id: check
+        env:
+          LIVE_URLS: ${{ vars.LIVE_URLS }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          TRIES: "10"
+          WAIT_S: "30"
+        run: |
+          failed=""
+          report=""
+          for url in $LIVE_URLS; do
+            # The token goes to *.hf.space only, and then redirects are not followed (curl would forward the header).
+            opts=(-L)
+            case "$url" in
+              https://*.hf.space/*|https://*.hf.space)
+                if [ -n "$HF_TOKEN" ]; then opts=(-H "Authorization: Bearer $HF_TOKEN"); fi ;;
+            esac
+            code=000
+            for attempt in $(seq 1 "$TRIES"); do
+              code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "${opts[@]}" "$url" || true)
+              echo "$url attempt $attempt: HTTP $code"
+              if [ "$code" -ge 200 ] && [ "$code" -lt 400 ]; then break; fi
+              sleep "$WAIT_S"
+            done
+            if [ "$code" -ge 200 ] && [ "$code" -lt 400 ]; then
+              report="$report- $url: HTTP $code"$'\n'
+            else
+              failed="$failed $url"
+              report="$report- $url: **HTTP $code** after $TRIES tries"$'\n'
+            fi
+          done
+          {
+            echo "report<<EOF"
+            printf '%s' "$report"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+          printf '%s' "$report" >> "$GITHUB_STEP_SUMMARY"
+          [ -z "$failed" ]
+
+      - name: Open or update the issue
+        if: failure() && steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REPORT: ${{ steps.check.outputs.report }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Live demo is down"
+          body=$(printf 'The weekly live check failed on %s.\n\n%s\nRun: %s\n\nFix the deployment, or update LIVE_URLS and the README if the URL changed (an EC2 sslip.io URL changes when the instance is stopped and started).' "$(date -u +%F)" "$REPORT" "$RUN_URL")
+          n=$(gh issue list --state open --search "in:title \"$title\"" --json number,title -q ".[] | select(.title == \"$title\") | .number" | head -1)
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
+
+      - name: Close the issue when everything answers
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          title="Live demo is down"
+          n=$(gh issue list --state open --search "in:title \"$title\"" --json number,title -q ".[] | select(.title == \"$title\") | .number" | head -1)
+          if [ -n "$n" ]; then gh issue close "$n" --comment "Back up on $(date -u +%F): every live URL answered."; fi

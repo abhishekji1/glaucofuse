@@ -1,0 +1,98 @@
+# GlaucoFuse
+
+**One gated network that scores glaucoma from any mix of a fundus photo, an OCT volume and clinical values, and shows the optic-nerve measurements behind its answer.**
+
+[![CI](https://github.com/abhishekji1/glaucofuse/actions/workflows/ci.yml/badge.svg)](https://github.com/abhishekji1/glaucofuse/actions/workflows/ci.yml)
+[![Licence: MIT (code)](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+![Weights: non-commercial](https://img.shields.io/badge/weights-CC%20BY--NC%204.0-orange.svg)
+
+This repository is the deployable form of the journal work *"Anatomy-grounded gated fusion for modality-incomplete glaucoma detection from unpaired fundus, OCT and clinical cohorts"* (K. Abhishek, S. Sudha, College of Engineering Guindy, Anna University). Seven research models trained in separate Kaggle notebooks are combined here into one Python package and **one weight file**. The pipeline reproduces the notebooks' outputs: the fundus probabilities are identical to the cached Kaggle values within 2 × 10⁻⁶ (see [Verification](#verification)).
+
+> Research prototype. Not a medical device and not for diagnosis.
+
+## What it does
+
+| Input (all optional) | Branches that switch on | What you get back |
+|---|---|---|
+| Colour fundus photo | **F1** FLAIR ResNet-50 + Swin-T (512-d), **F2** InceptionV3 + CAM + CBAM (2048-d), **FBM** disc/cup U-Net → 9 rim biomarkers | probability, vertical/horizontal/area CDR, rim-to-disc ratio, ISNT rule, disc/cup overlay |
+| OCT optic-nerve-head volume (`.npy`, 64 × 128 × 64) | **OCT** frozen RETFound-OCT ViT-L CLS per B-scan → Bi-GRU (256-d), **OBM** Vol2Map thickness map → 7 RNFL biomarkers | probability, global/S/I/N/T RNFL thickness, RNFL map |
+| Clinical values (PAPILA schema) | **CLIN** LightGBM leaf embeddings + MLP (64-d) | probability, list of imputed fields |
+
+The **gated fusion head** projects each branch to 128-d. Absent branches are replaced by a learned "absent" vector and a zero availability flag, and a gate network weighs the branches that are present. Any subset of inputs therefore gets one calibrated probability, plus the gate weight and own probability of every branch used.
+
+```
+fundus ──► standardise (SMDG framing, 512 px) ──┬─► F1  FLAIR-SwinT ───────────┐
+                                                ├─► F2  InceptionV3-CAM-CBAM ──┤
+                                                └─► U-Net disc → U-Net cup ──► FBM (9) ──┤
+OCT volume ─┬─► 64 centre B-scans ─► RETFound-OCT ViT-L ─► Bi-GRU ─► OCT ──────────────┤──► gated fusion ─► P(glaucoma)
+            └─► Vol2Map (3D→2D) ─► RNFL map ─► 3.46 mm circle ─► OBM (7) ──────────────┤        + gates
+clinical ───► median impute ─► LightGBM leaves + MLP ─► CLIN ─────────────────────────────┘
+```
+
+## Results (from the manuscript, patient-grouped 10-fold cross-validation)
+
+| Setting | AUC |
+|---|---|
+| Fundus, gated fusion (SMDG hold-out pool, 4,586 images) | 0.960 |
+| Fundus, excluding single-class sources | 0.898 |
+| OCT, GRU alone (1,110 volumes, 624 patients) | 0.910 |
+| OCT, GRU + RNFL biomarkers | 0.925 |
+| PAPILA fundus fusion / + clinical (410 eyes) | 0.902 / 0.899 |
+| External KEH (1,544 images), fundus biomarkers | 0.894 |
+| External KEH, F1 as supplied → with the disc-crop "canvas" option | 0.348 → 0.801 |
+
+The deployed checkpoint is the full-data refit (`gated_grand_fulldata.pt`), so the table comes from the cross-validated runs and not from this exact checkpoint. The training cohorts are unpaired (no patient has both fundus and OCT), so **same-patient fundus + OCT fusion is untested**, and the app warns when both are supplied.
+
+## Quick start (local)
+
+```bash
+python -m venv .venv && . .venv/Scripts/activate      # Windows; use .venv/bin/activate on Linux/macOS
+pip install -r requirements-dev.txt
+export GLAUCOFUSE_WEIGHTS=/path/to/weights             # folder with glaucofuse_v2.3.pt and retfound_oct_encoder_fp16.pt
+python gradio_app.py                                   # http://127.0.0.1:7860
+```
+
+From Python:
+
+```python
+from glaucofuse.pipeline import load_default
+gf = load_default("/path/to/weights")
+r = gf.predict(fundus="samples/fundus_glaucoma_PAPILA-286.png", eye="OD",
+               clinical={"age": 72, "iop": 21, "pachymetry": 540})
+print(r.probability, r.branches_used, r.fundus_biomarkers["vcdr"])
+```
+
+**Weights.** `glaucofuse_v2.3.pt` (546 MB) holds every trained component as plain tensors, numbers and strings: the encoders, segmenters, RNFL models, GRU, clinical MLP, LightGBM model text, imputers, scalers and fusion head. It loads with `torch.load(weights_only=True)` and has no dependency on the scikit-learn version. `retfound_oct_encoder_fp16.pt` (607 MB) is the RETFound-OCT encoder alone. Both sit in a private Hugging Face model repo; ask the author for access. `scripts/build_bundle.py` rebuilds them from the research outputs.
+
+## Verification
+
+`scripts/validate_parity.py` re-runs the pipeline on hold-out images and volumes and compares it with the outputs the original Kaggle notebooks cached:
+
+| Component | Largest difference vs. the notebook outputs |
+|---|---|
+| F1 / F2 probability (SMDG-format images) | 6.9e-7 / 1.9e-6 |
+| F1 / F2 feature vectors | cosine ≥ 0.9999998 |
+| Disc/cup biomarkers (vCDR, area CDR, RDR, rims) | ≤ 0.004 |
+| RETFound-OCT CLS features (fp16 weights) | cosine ≥ 0.9999993 |
+| OCT GRU probability | 7.2e-5 |
+| RNFL biomarkers | ≤ 0.008 µm |
+
+`pytest -q tests` runs 11 offline tests (shapes, masks, preprocessing, biomarker geometry, bad inputs) in CI. Three more tests run against the real weights when `GLAUCOFUSE_WEIGHTS` is set.
+
+## Repository layout
+
+```
+glaucofuse/models.py     every network (copied from the notebooks, strict-loadable)
+glaucofuse/pipeline.py   preprocessing, biomarkers, fusion, GlaucoFuse.predict()
+glaucofuse/bundle.py     single-file weight bundle loader
+gradio_app.py            web app (local CPU or Hugging Face ZeroGPU)
+app/                     abuse limits, model card text
+scripts/                 build_bundle, validate_parity, pick_samples, http_smoke, deploy_space
+samples/                 2 PAPILA fundus photos + 2 Maetschke OCT volumes (training-cohort examples)
+tests/                   offline and real-weight tests
+deploy/hf/README.md      Hugging Face Space card
+```
+
+## Data, licences and use
+
+The code is MIT. The trained weights inherit non-commercial terms from their training data and backbone: the Maetschke et al. OCT volumes (Zenodo 1481223, CC BY-NC 4.0) and RETFound-OCT (Zhou et al., *Nature* 2023, CC BY-NC 4.0). The fundus data come from SMDG-19 (Kiefer et al.) and PAPILA (Kovalyk et al., *Scientific Data* 2022). The sample files in `samples/` are redistributed with attribution for demonstration only. Use the model for non-commercial research only.

@@ -1,0 +1,46 @@
+# CI: offline tests on every push/PR; deploys the Space when HF_SPACE (variable) and HF_TOKEN (secret) are set.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["README.md", "docs/**", "Documentations/**", "LICENSE"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install (CPU torch)
+        run: |
+          pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install timm==1.0.27 lightgbm==4.6.0 numpy scipy pillow matplotlib pytest
+      - name: Offline tests (random weights; real-weight tests skip without GLAUCOFUSE_WEIGHTS)
+        run: pytest -q tests
+
+  deploy-hf:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.HF_SPACE != ''
+    runs-on: ubuntu-latest
+    concurrency: deploy-hf
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install "huggingface_hub>=0.30" python-dotenv
+      - name: Deploy to the Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE: ${{ vars.HF_SPACE }}
+          HF_HARDWARE: ${{ vars.HF_HARDWARE || 'zero-a10g' }}
+          DEPLOY_MESSAGE: "CI deploy ${{ github.sha }}"
+        run: python scripts/deploy_space.py --space "$HF_SPACE" --hardware "$HF_HARDWARE" --include "glaucofuse/*.py" --include "app/*" --include "samples/*" --include "gradio_app.py" --include "requirements.txt"

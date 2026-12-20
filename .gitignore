@@ -1,0 +1,15 @@
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.weights/
+*.pth
+*.pt
+.omni/
+ACCESS.md
+Description/
+.description/
+data/
+*.log
