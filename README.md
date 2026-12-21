@@ -14,7 +14,7 @@
 
 Real output from the live app (sample T3: the PAPILA-286 glaucoma photo with its clinical record): **Glaucoma suspected, probability 0.964**, branches F1 + F2 + CLIN + FBM, about 6 s on the free CPU Space. An OCT volume takes about 45 s.
 
-This repository is the deployable form of the journal work *"Anatomy-grounded gated fusion for modality-incomplete glaucoma detection from unpaired fundus, OCT and clinical cohorts"* (K. Abhishek, S. Sudha, College of Engineering Guindy, Anna University). The research models, trained in separate Kaggle notebooks, are combined here into one Python package and **one weight file**. The pipeline reproduces the notebooks' outputs: the fundus probabilities are identical to the cached Kaggle values within 2 × 10⁻⁶ (see [Verification](#verification)).
+This repository is the deployable form of the journal work *"Anatomy-grounded gated fusion for modality-incomplete glaucoma detection from unpaired fundus, OCT and clinical cohorts"* (K. Abhishek, Dr. S. Sudha, College of Engineering Guindy, Anna University). The research models, trained in separate Kaggle notebooks, are combined here into one Python package and **one weight file**. The pipeline reproduces the notebooks' outputs: the fundus probabilities are identical to the cached Kaggle values within 2 × 10⁻⁶ (see [Verification](#verification)).
 
 > Research prototype. Not a medical device and not for diagnosis.
 

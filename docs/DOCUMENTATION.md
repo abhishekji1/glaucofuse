@@ -1,13 +1,13 @@
 ---
 title: GlaucoFuse
 subtitle: Gated fusion of fundus, OCT and clinical data for glaucoma detection
-version: 1.0.3
+version: 1.0.4
 date: 2026-12-21
 author: K. Abhishek
 ---
 
 # 1. Overview
-GlaucoFuse packages the journal model *grand fusion v2.3* ("Anatomy-grounded gated fusion for modality-incomplete glaucoma detection from unpaired fundus, OCT and clinical cohorts", K. Abhishek and S. Sudha, CEG, Anna University) as one Python package, one weight bundle and a Gradio web app. Users give any subset of a colour fundus photo, an OCT optic-nerve-head volume and clinical values. They get a glaucoma probability, per-branch gates, cup-to-disc and rim biomarkers, and an RNFL thickness map. Status: deployed and verified at <https://abhishek-1-gglacc-glaucofuse.hf.space/>; code at <https://github.com/abhishekji1/glaucofuse>.
+GlaucoFuse packages the journal model *grand fusion v2.3* ("Anatomy-grounded gated fusion for modality-incomplete glaucoma detection from unpaired fundus, OCT and clinical cohorts", K. Abhishek and Dr. S. Sudha, CEG, Anna University) as one Python package, one weight bundle and a Gradio web app. Users give any subset of a colour fundus photo, an OCT optic-nerve-head volume and clinical values. They get a glaucoma probability, per-branch gates, cup-to-disc and rim biomarkers, and an RNFL thickness map. Status: deployed and verified at <https://abhishek-1-gglacc-glaucofuse.hf.space/>; code at <https://github.com/abhishekji1/glaucofuse>.
 
 # 2. Version history
 | Version | Date | Change | Sections updated |
@@ -16,6 +16,7 @@ GlaucoFuse packages the journal model *grand fusion v2.3* ("Anatomy-grounded gat
 | 1.0.1 | 2026-12-21 | Clinical inputs are text boxes (empty = unknown; Gradio Number boxes sent 0 for empty fields) with range checks; RNFL figure title fixed; sample tests T11 and T12; performance and latency measured; independent-review fixes (image/OCT memory limits, EXIF rotation, 16-bit images, rate-limit key = trusted proxy hop, 64 MB upload cap, Unknown sex/lens, deploy defaults, CI syntax check) | 4.1, 8, 10, 12, 13, 16 |
 | 1.0.2 | 2026-12-21 | GitHub secret `HF_TOKEN` and variables set; CI deploys on push and on manual runs (workflow_dispatch); first CI deploy and live-check green | 3, 13, 16 |
 | 1.0.3 | 2026-12-21 | Space renamed from `glaucoma-scan` to `abhishek-1-gglacc/glaucofuse` (new app URL; old direct link returns 404, the Hub page redirects); GitHub variables, links and demo video updated; sample tests re-run live; empty leftover repo `geekyplaystore/glaucofuse-weights` deleted | 3, 13, 16 |
+| 1.0.4 | 2026-12-21 | Co-author credited as Dr. S. Sudha in the app header (app 1.0.2), README, documents and demo video | 1, 16 |
 
 # 3. Requirements and scope
 Request: study the journal folders (Journal, Journal Version v1 and v2), combine all models into a single file for easier use, and create and deploy the project on GitHub (public) and a website.
