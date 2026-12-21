@@ -3,7 +3,7 @@ doc: Project Blueprint
 order: 1
 title: GlaucoFuse
 subtitle: Gated fusion of fundus, OCT and clinical data for glaucoma detection, packaged and deployed as a web app
-version: 1.0.1
+version: 1.0.2
 date: 2026-12-21
 author: K. Abhishek
 status: success
@@ -40,7 +40,7 @@ Written by OmniAgent from the request on 2026-12-20. No owner blueprint was supp
 | A4 | Unit tests green in CI on a real push | GitHub Actions `ci.yml`, test job | met |
 | A5 | Live site answers real requests | `scripts/capture_gradio_samples.py` against the Space | met |
 | A6 | Live and local give the same numbers | samples_local vs samples_live | met (max diff 1.8e-6) |
-| A7 | CI deploys to the Space on push | `deploy-hf` job | not met yet: the HF_TOKEN repo secret still has to be stored (section 8) |
+| A7 | CI deploys to the Space on push | `deploy-hf` job | met: CI run 50703123350 (test + deploy-hf) deployed commit 36d8ad5 to the Space, which reached RUNNING |
 
 ## 3.3 Out of scope
 - Retraining or changing the model: the deployed weights are the research full-data refit.

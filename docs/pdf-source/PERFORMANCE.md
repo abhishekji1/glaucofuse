@@ -3,7 +3,7 @@ doc: Performance Metrics
 order: 4
 title: GlaucoFuse
 subtitle: How fast it answers, how much load it takes, when it sleeps, and how well its models score
-version: 1.0.1
+version: 1.0.2
 date: 2026-12-21
 author: K. Abhishek
 status: success

@@ -3,7 +3,7 @@ doc: Resources and Quotas
 order: 2
 title: GlaucoFuse
 subtitle: Every service, model, tool and account the project uses, and its limits
-version: 1.0.1
+version: 1.0.2
 date: 2026-12-21
 author: K. Abhishek
 status: success
@@ -82,7 +82,7 @@ Names only. Values stay in the shared key file (`SECRET_PATH_API_KEYS_AGENT`) an
 |---|---|---|---|---|
 | `HUGGINGFACE_FULL_ACCESS_API_KEY_1` | Hugging Face | abhishek-1-gglacc | key file | Space secret `HF_TOKEN` (reads the private weights) |
 | `HUGGINGFACE_FULL_ACCESS_API_KEY_2` | Hugging Face | geekyplaystore | key file | not used |
-| GitHub CLI session | GitHub | abhishekji1 | gh keyring | repo secret `HF_TOKEN`, still to be stored for the CI deploy |
+| GitHub CLI session | GitHub | abhishekji1 | gh keyring | repo secret `HF_TOKEN` (stored 2026-12-21) used by the CI deploy |
 | Space variables | `WEIGHTS_REPO=abhishek-1-gglacc/glaucofuse-weights`, `TORCH_THREADS=2` | | | Space settings (not secret) |
 
 The app has no logins.
