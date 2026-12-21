@@ -1,9 +1,9 @@
 {
   "base_url": "https://abhishek-1-gglacc-glaucofuse.hf.space/",
-  "when": "2026-12-21 07:09",
+  "when": "2026-12-21 07:46",
   "status": {
     "status": "ok",
-    "app_version": "1.0.1",
+    "app_version": "1.0.2",
     "model": "grand fusion v2.3",
     "branches": [
       "F1",
@@ -14,7 +14,7 @@
       "OBM"
     ],
     "gpu": false,
-    "load_seconds": 8.9
+    "load_seconds": 10.8
   },
   "results": [
     {
@@ -25,7 +25,7 @@
         "fundus": "fundus_glaucoma_PAPILA-286.png",
         "eye": "OS"
       },
-      "seconds": 5.61,
+      "seconds": 5.83,
       "ok": true,
       "passed": true,
       "expect": "Glaucoma suspected",
@@ -49,10 +49,10 @@
         },
         "device": "CPU",
         "timings_ms": {
-          "fundus_encoders": 385.9,
-          "disc_cup_segmentation": 899.1,
-          "fusion": 1.9,
-          "total": 1287.0
+          "fundus_encoders": 394.9,
+          "disc_cup_segmentation": 1020.2,
+          "fusion": 2.6,
+          "total": 1417.8
         },
         "fundus_biomarkers": {
           "vcdr": 0.6796875,
@@ -78,7 +78,7 @@
         "clinical_imputed": null,
         "warnings": [],
         "model_version": "grand fusion v2.3",
-        "app_version": "1.0.1"
+        "app_version": "1.0.2"
       },
       "error": null
     },
@@ -90,7 +90,7 @@
         "fundus": "fundus_normal_PAPILA-239.png",
         "eye": "OD"
       },
-      "seconds": 5.41,
+      "seconds": 5.43,
       "ok": true,
       "passed": true,
       "expect": "No glaucoma detected",
@@ -114,10 +114,10 @@
         },
         "device": "CPU",
         "timings_ms": {
-          "fundus_encoders": 330.8,
-          "disc_cup_segmentation": 860.3,
-          "fusion": 1.6,
-          "total": 1192.7
+          "fundus_encoders": 393.9,
+          "disc_cup_segmentation": 950.4,
+          "fusion": 1.8,
+          "total": 1346.2
         },
         "fundus_biomarkers": {
           "vcdr": 0.45081967213114754,
@@ -143,7 +143,7 @@
         "clinical_imputed": null,
         "warnings": [],
         "model_version": "grand fusion v2.3",
-        "app_version": "1.0.1"
+        "app_version": "1.0.2"
       },
       "error": null
     },
@@ -166,7 +166,7 @@
           23.86
         ]
       },
-      "seconds": 5.53,
+      "seconds": 5.55,
       "ok": true,
       "passed": true,
       "expect": "Glaucoma suspected",
@@ -193,11 +193,11 @@
         },
         "device": "CPU",
         "timings_ms": {
-          "fundus_encoders": 333.7,
-          "disc_cup_segmentation": 889.5,
-          "clinical": 1.7,
-          "fusion": 1.3,
-          "total": 1226.3
+          "fundus_encoders": 409.8,
+          "disc_cup_segmentation": 981.1,
+          "clinical": 1.6,
+          "fusion": 1.4,
+          "total": 1394.0
         },
         "fundus_biomarkers": {
           "vcdr": 0.6796875,
@@ -223,7 +223,7 @@
         "clinical_imputed": [],
         "warnings": [],
         "model_version": "grand fusion v2.3",
-        "app_version": "1.0.1"
+        "app_version": "1.0.2"
       },
       "error": null
     },
@@ -244,7 +244,7 @@
           22.33
         ]
       },
-      "seconds": 2.03,
+      "seconds": 2.27,
       "ok": true,
       "passed": true,
       "expect": "No glaucoma detected",
@@ -263,9 +263,9 @@
         },
         "device": "CPU",
         "timings_ms": {
-          "clinical": 1.7,
-          "fusion": 1.4,
-          "total": 3.1
+          "clinical": 2.1,
+          "fusion": 2.1,
+          "total": 4.3
         },
         "fundus_biomarkers": {},
         "oct_biomarkers": null,
@@ -274,7 +274,7 @@
         ],
         "warnings": [],
         "model_version": "grand fusion v2.3",
-        "app_version": "1.0.1"
+        "app_version": "1.0.2"
       },
       "error": null
     },
@@ -286,7 +286,7 @@
         "oct": "oct_glaucoma_POAG-000171-2008-08-04-OD.npy",
         "eye": "OD"
       },
-      "seconds": 38.95,
+      "seconds": 40.38,
       "ok": true,
       "passed": true,
       "expect": "Glaucoma suspected",
@@ -307,10 +307,10 @@
         },
         "device": "CPU",
         "timings_ms": {
-          "oct_retfound_gru": 32233.7,
-          "oct_rnfl_vol2map": 1130.1,
-          "fusion": 1.4,
-          "total": 33365.7
+          "oct_retfound_gru": 34715.2,
+          "oct_rnfl_vol2map": 1204.4,
+          "fusion": 1.8,
+          "total": 35921.8
         },
         "fundus_biomarkers": {},
         "oct_biomarkers": {
@@ -331,7 +331,7 @@
         "clinical_imputed": null,
         "warnings": [],
         "model_version": "grand fusion v2.3",
-        "app_version": "1.0.1"
+        "app_version": "1.0.2"
       },
       "error": null
     },
@@ -343,7 +343,7 @@
         "oct": "oct_normal_Normal-000002-2009-10-28-OD.npy",
         "eye": "OD"
       },
-      "seconds": 39.0,
+      "seconds": 39.81,
       "ok": true,
       "passed": true,
       "expect": "No glaucoma detected",
@@ -364,10 +364,10 @@
         },
         "device": "CPU",
         "timings_ms": {
-          "oct_retfound_gru": 32024.6,
-          "oct_rnfl_vol2map": 1225.5,
-          "fusion": 1.4,
-          "total": 33251.9
+          "oct_retfound_gru": 33462.4,
+          "oct_rnfl_vol2map": 1230.5,
+          "fusion": 1.6,
+          "total": 34694.9
         },
         "fundus_biomarkers": {},
         "oct_biomarkers": {
@@ -388,7 +388,7 @@
         "clinical_imputed": null,
         "warnings": [],
         "model_version": "grand fusion v2.3",
-        "app_version": "1.0.1"
+        "app_version": "1.0.2"
       },
       "error": null
     },
@@ -400,7 +400,7 @@
         "fundus": "fundus_glaucoma_PAPILA-286.png",
         "oct": "oct_glaucoma_POAG-000171-2008-08-04-OD.npy"
       },
-      "seconds": 43.48,
+      "seconds": 43.85,
       "ok": true,
       "passed": true,
       "expect": "untested",
@@ -429,12 +429,12 @@
         },
         "device": "CPU",
         "timings_ms": {
-          "fundus_encoders": 324.7,
-          "disc_cup_segmentation": 889.5,
-          "oct_retfound_gru": 32380.3,
-          "oct_rnfl_vol2map": 1195.1,
-          "fusion": 1.5,
-          "total": 34791.4
+          "fundus_encoders": 406.1,
+          "disc_cup_segmentation": 984.2,
+          "oct_retfound_gru": 33502.7,
+          "oct_rnfl_vol2map": 1206.4,
+          "fusion": 1.7,
+          "total": 36101.7
         },
         "fundus_biomarkers": {
           "vcdr": 0.6796875,
@@ -476,7 +476,7 @@
           "Fundus and OCT were given together. The model was trained on unpaired cohorts, so same-patient fundus + OCT fusion is untested (see the paper's limitations)."
         ],
         "model_version": "grand fusion v2.3",
-        "app_version": "1.0.1"
+        "app_version": "1.0.2"
       },
       "error": null
     },
@@ -488,7 +488,7 @@
         "fundus": "RET002OD.jpg",
         "eye": "OD"
       },
-      "seconds": 8.86,
+      "seconds": 6.38,
       "ok": true,
       "passed": true,
       "expect": null,
@@ -512,10 +512,10 @@
         },
         "device": "CPU",
         "timings_ms": {
-          "fundus_encoders": 659.2,
-          "disc_cup_segmentation": 898.1,
-          "fusion": 1.5,
-          "total": 1558.8
+          "fundus_encoders": 780.3,
+          "disc_cup_segmentation": 993.7,
+          "fusion": 1.8,
+          "total": 1775.9
         },
         "fundus_biomarkers": {
           "vcdr": 0.5390625,
@@ -541,7 +541,7 @@
         "clinical_imputed": null,
         "warnings": [],
         "model_version": "grand fusion v2.3",
-        "app_version": "1.0.1"
+        "app_version": "1.0.2"
       },
       "error": null
     },
@@ -553,7 +553,7 @@
         "fundus": "fundus_normal_PAPILA-239.png",
         "itype": "Optic-disc crop"
       },
-      "seconds": 5.36,
+      "seconds": 7.25,
       "ok": true,
       "passed": true,
       "expect": null,
@@ -577,10 +577,10 @@
         },
         "device": "CPU",
         "timings_ms": {
-          "fundus_encoders": 333.2,
-          "disc_cup_segmentation": 872.2,
-          "fusion": 1.4,
-          "total": 1207.0
+          "fundus_encoders": 369.4,
+          "disc_cup_segmentation": 1013.7,
+          "fusion": 1.7,
+          "total": 1384.8
         },
         "fundus_biomarkers": {
           "vcdr": 0.4552238805970149,
@@ -606,7 +606,7 @@
         "clinical_imputed": null,
         "warnings": [],
         "model_version": "grand fusion v2.3",
-        "app_version": "1.0.1"
+        "app_version": "1.0.2"
       },
       "error": null
     },
@@ -615,7 +615,7 @@
       "feature": "Error case: empty request",
       "description": "No inputs at all",
       "input": {},
-      "seconds": 2.11,
+      "seconds": 2.13,
       "ok": false,
       "passed": true,
       "expect": "Provide at least one input",
@@ -629,7 +629,7 @@
       "input": {
         "oct": "http_smoke.py"
       },
-      "seconds": 3.37,
+      "seconds": 3.33,
       "ok": false,
       "passed": true,
       "expect": "npy",
@@ -653,7 +653,7 @@
           null
         ]
       },
-      "seconds": 2.12,
+      "seconds": 2.26,
       "ok": false,
       "passed": true,
       "expect": "plausible range",
@@ -677,7 +677,7 @@
           null
         ]
       },
-      "seconds": 2.04,
+      "seconds": 2.08,
       "ok": true,
       "passed": true,
       "expect": null,
@@ -697,8 +697,8 @@
         "device": "CPU",
         "timings_ms": {
           "clinical": 1.8,
-          "fusion": 1.7,
-          "total": 3.6
+          "fusion": 1.8,
+          "total": 3.7
         },
         "fundus_biomarkers": {},
         "oct_biomarkers": null,
@@ -716,7 +716,7 @@
           "8 of 10 clinical values were missing and imputed with training medians."
         ],
         "model_version": "grand fusion v2.3",
-        "app_version": "1.0.1"
+        "app_version": "1.0.2"
       },
       "error": null
     }

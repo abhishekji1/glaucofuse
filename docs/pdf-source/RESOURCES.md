@@ -3,7 +3,7 @@ doc: Resources and Quotas
 order: 2
 title: GlaucoFuse
 subtitle: Every service, model, tool and account the project uses, and its limits
-version: 1.0.3
+version: 1.0.4
 date: 2026-12-21
 author: K. Abhishek
 status: success

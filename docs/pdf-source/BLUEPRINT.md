@@ -3,7 +3,7 @@ doc: Project Blueprint
 order: 1
 title: GlaucoFuse
 subtitle: Gated fusion of fundus, OCT and clinical data for glaucoma detection, packaged and deployed as a web app
-version: 1.0.3
+version: 1.0.4
 date: 2026-12-21
 author: K. Abhishek
 status: success
@@ -152,7 +152,7 @@ The cohorts are unpaired: no patient has both fundus and OCT. A fundus + OCT req
 # 8. Deployment
 | Environment | URL | Hosting | Owner account (key name) | Status |
 |---|---|---|---|---|
-| Live | <https://abhishek-1-gglacc-glaucofuse.hf.space/> | HF Space cpu-basic | abhishek-1-gglacc (`HUGGINGFACE_FULL_ACCESS_API_KEY_1`) | running v1.0.1 |
+| Live | <https://abhishek-1-gglacc-glaucofuse.hf.space/> | HF Space cpu-basic | abhishek-1-gglacc (`HUGGINGFACE_FULL_ACCESS_API_KEY_1`) | running app 1.0.2 |
 | Weights | huggingface.co/abhishek-1-gglacc/glaucofuse-weights (private) | HF model repo | same | 3 files uploaded |
 | Code | <https://github.com/abhishekji1/glaucofuse> | GitHub, public | abhishekji1 (gh CLI session) | CI green |
 | Local | <http://127.0.0.1:7861/> | owner PC | n/a | verified |
@@ -176,6 +176,9 @@ The cohorts are unpaired: no patient has both fundus and OCT. A fundus + OCT req
 |---|---|---|
 | 1.0.0 | 2026-12-20 | First build: package, bundle, app, CI, deployed to the Space |
 | 1.0.1 | 2026-12-21 | Clinical inputs: empty fields no longer sent as 0; range checks; RNFL figure title fixed. Independent review fixes: image and OCT memory limits, EXIF rotation, 16-bit images, rate-limit key from the trusted proxy hop, 64 MB upload cap, "Unknown" sex/lens, safer deploy defaults |
+| 1.0.2 | 2026-12-21 | GitHub secret and variables set; CI deploys on push and on manual runs, proved on a real push |
+| 1.0.3 | 2026-12-21 | Space renamed from glaucoma-scan to abhishek-1-gglacc/glaucofuse; links and demo updated; empty leftover weights repo deleted |
+| 1.0.4 | 2026-12-21 | Co-author credited as Dr. S. Sudha in the app header (app 1.0.2), documents, screenshots and demo video |
 
 # 11. Sources
 - [Hugging Face Spaces overview (hardware)](https://huggingface.co/docs/hub/spaces-overview), checked 2026-12-21

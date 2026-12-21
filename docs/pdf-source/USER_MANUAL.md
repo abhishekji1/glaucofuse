@@ -3,7 +3,7 @@ doc: User Manual and Sample Tests
 order: 3
 title: GlaucoFuse
 subtitle: How to use every feature, with real sample inputs and outputs
-version: 1.0.3
+version: 1.0.4
 date: 2026-12-21
 author: K. Abhishek
 status: success
