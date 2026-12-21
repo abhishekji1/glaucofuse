@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths-ignore: ["README.md", "docs/**", "Documentations/**", "LICENSE"]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -30,7 +31,7 @@ jobs:
 
   deploy-hf:
     needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.HF_SPACE != ''
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && vars.HF_SPACE != ''
     runs-on: ubuntu-latest
     concurrency: deploy-hf
     steps:
