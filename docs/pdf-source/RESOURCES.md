@@ -51,7 +51,7 @@ No LLM. The AI models are the project's own networks plus RETFound-OCT, all bund
 |---|---|---|---|---|---|---|
 | HF Space `abhishek-1-gglacc/glaucoma-scan` | Hugging Face, cpu-basic | `HUGGINGFACE_FULL_ACCESS_API_KEY_1` (abhishek-1-gglacc) | 2 vCPU, 16 GB RAM, 50 GB non-persistent disk; sleeps after 48 h idle | RUNNING, v1.0.1; weights loaded in 10.7 s after download | free | [spaces-overview](https://huggingface.co/docs/hub/spaces-overview); runtime API 2026-12-21 |
 | HF model repo `abhishek-1-gglacc/glaucofuse-weights` | Hugging Face, private | same | 100 GB private storage per free account; 500 GB per file | 3 files, about 1.15 GB | free | [storage-limits](https://huggingface.co/docs/hub/storage-limits), 2026-12-21 |
-| HF model repo `geekyplaystore/glaucofuse-weights` | Hugging Face, private | `HUGGINGFACE_FULL_ACCESS_API_KEY_2` | same | empty; created while checking which account could host | free | to delete on the owner's say-so |
+| HF model repo `geekyplaystore/glaucofuse-weights` | Hugging Face, private | `HUGGINGFACE_FULL_ACCESS_API_KEY_2` | same | empty; created while checking which account could host | free | deleted 2026-12-21 |
 
 New Gradio Spaces now need a paid plan or a free ZeroGPU slot (two per free account). Both slots on abhishek-1-gglacc and abhi-shek-k-k are used. geekyplaystore becomes eligible for ZeroGPU about 30 days after its creation (around 2027-01-16). That is why the existing CPU Space was reused.
 
@@ -96,7 +96,6 @@ git clone https://huggingface.co/spaces/abhishek-1-gglacc/glaucoma-scan && cd gl
 git revert --no-edit 03c13263eebe8483e00f9cdb2a40aa5bfbdd3a58..HEAD && git push
 # delete for good (owner confirmation needed)
 python -c "from huggingface_hub import HfApi; HfApi().delete_repo('abhishek-1-gglacc/glaucofuse-weights')"
-python -c "from huggingface_hub import HfApi; HfApi().delete_repo('geekyplaystore/glaucofuse-weights')"
 gh repo delete abhishekji1/glaucofuse
 ```
 Each `HfApi()` call needs the matching account's token in `HF_TOKEN`.
