@@ -16,7 +16,7 @@
     "max_error_rate": 0.01,
     "live_max_concurrency": 20
   },
-  "sleep": {"hf_space": "abhishek-1-gglacc/glaucoma-scan", "token_env": "HF_TOKEN_UNUSED"},
+  "sleep": {"hf_space": "abhishek-1-gglacc/glaucofuse", "token_env": "HF_TOKEN_UNUSED"},
   "metrics_files": [
     {"name": "Grand fusion v2.3 (manuscript CV)", "path": "docs/pdf-source/model_metrics.json", "split": "patient-grouped 10-fold OOF"},
     {"name": "Packaged-vs-research parity", "path": "docs/pdf-source/parity.json", "split": "n=6 images / volumes"}

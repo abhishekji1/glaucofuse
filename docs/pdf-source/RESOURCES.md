@@ -3,7 +3,7 @@ doc: Resources and Quotas
 order: 2
 title: GlaucoFuse
 subtitle: Every service, model, tool and account the project uses, and its limits
-version: 1.0.2
+version: 1.0.3
 date: 2026-12-21
 author: K. Abhishek
 status: success
@@ -14,7 +14,7 @@ status: success
 |---|---|
 | Paid resources | none |
 | Expected monthly cost | $0: free CPU Space, free private model storage (well under the 100 GB quota), free Actions minutes on a public repo |
-| Resources that keep running | the HF Space `abhishek-1-gglacc/glaucoma-scan` (free; sleeps after 48 h without visitors) |
+| Resources that keep running | the HF Space `abhishek-1-gglacc/glaucofuse` (free; sleeps after 48 h without visitors) |
 | Nearest limit | the app's own limit of 60 analyses per hour per visitor; after that, OCT throughput (about 40 s each, 2 at a time) |
 | Quotas checked | 2026-12-21: Hugging Face docs and runtime API, GitHub docs |
 | LLMs | none: the app calls no language model |
@@ -49,7 +49,7 @@ No LLM. The AI models are the project's own networks plus RETFound-OCT, all bund
 # 4. Hosting, compute and storage
 | Resource | Provider and plan | Created under (key name) | Quota or limit | Current use | Cost | Source, date checked |
 |---|---|---|---|---|---|---|
-| HF Space `abhishek-1-gglacc/glaucoma-scan` | Hugging Face, cpu-basic | `HUGGINGFACE_FULL_ACCESS_API_KEY_1` (abhishek-1-gglacc) | 2 vCPU, 16 GB RAM, 50 GB non-persistent disk; sleeps after 48 h idle | RUNNING, v1.0.1; weights loaded in 10.7 s after download | free | [spaces-overview](https://huggingface.co/docs/hub/spaces-overview); runtime API 2026-12-21 |
+| HF Space `abhishek-1-gglacc/glaucofuse` | Hugging Face, cpu-basic | `HUGGINGFACE_FULL_ACCESS_API_KEY_1` (abhishek-1-gglacc) | 2 vCPU, 16 GB RAM, 50 GB non-persistent disk; sleeps after 48 h idle | RUNNING, v1.0.1; weights loaded in 10.7 s after download | free | [spaces-overview](https://huggingface.co/docs/hub/spaces-overview); runtime API 2026-12-21 |
 | HF model repo `abhishek-1-gglacc/glaucofuse-weights` | Hugging Face, private | same | 100 GB private storage per free account; 500 GB per file | 3 files, about 1.15 GB | free | [storage-limits](https://huggingface.co/docs/hub/storage-limits), 2026-12-21 |
 | HF model repo `geekyplaystore/glaucofuse-weights` | Hugging Face, private | `HUGGINGFACE_FULL_ACCESS_API_KEY_2` | same | empty; created while checking which account could host | free | deleted 2026-12-21 |
 
@@ -90,9 +90,9 @@ The app has no logins.
 # 8. Stop and tear down
 ```
 # pause the Space (stops it; restart from Settings)
-python -c "from huggingface_hub import HfApi; HfApi().pause_space('abhishek-1-gglacc/glaucoma-scan')"
+python -c "from huggingface_hub import HfApi; HfApi().pause_space('abhishek-1-gglacc/glaucofuse')"
 # restore the old Phase-2 app (its last commit before GlaucoFuse)
-git clone https://huggingface.co/spaces/abhishek-1-gglacc/glaucoma-scan && cd glaucoma-scan
+git clone https://huggingface.co/spaces/abhishek-1-gglacc/glaucofuse && cd glaucofuse
 git revert --no-edit 03c13263eebe8483e00f9cdb2a40aa5bfbdd3a58..HEAD && git push
 # delete for good (owner confirmation needed)
 python -c "from huggingface_hub import HfApi; HfApi().delete_repo('abhishek-1-gglacc/glaucofuse-weights')"

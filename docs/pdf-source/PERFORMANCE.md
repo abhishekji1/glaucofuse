@@ -3,7 +3,7 @@ doc: Performance Metrics
 order: 4
 title: GlaucoFuse
 subtitle: How fast it answers, how much load it takes, when it sleeps, and how well its models score
-version: 1.0.2
+version: 1.0.3
 date: 2026-12-21
 author: K. Abhishek
 status: success
@@ -29,6 +29,8 @@ status: success
 > The page opens in about a quarter of a second from the live site. A retina photo takes about 6 seconds to analyse, an OCT scan about 45 seconds. Twenty people loading the page at once were all served without errors. Four people analysing photos at the same moment all had results within 16 seconds. If nobody visits for two days the site sleeps, and the next visitor waits while it starts again.
 
 # 2. How it was measured
+
+The live figures below were measured on 2026-12-20 and 2026-12-21, when the Space was still named `glaucoma-scan`. It was renamed to `abhishek-1-gglacc/glaucofuse` the same day: same Space, hardware and code, so the figures still apply.
 | Item | Value |
 |---|---|
 | Tools | `scripts/measure_performance.py` with `performance.json` (pings, load, sleep, metrics); `scripts/bench_predict.py` (analysis latency over the Gradio API) |
@@ -116,7 +118,7 @@ Cross-validated results from the manuscript (patient-grouped 10-fold, out-of-fol
 # 9. Re-running the measurements
 ```
 python scripts/measure_performance.py --base-url http://127.0.0.1:7861 --environment local --only ping load metrics
-python scripts/measure_performance.py --base-url https://abhishek-1-gglacc-glaucoma-scan.hf.space --environment live --allow-live-load --only ping load sleep metrics
-python scripts/bench_predict.py --base-url https://abhishek-1-gglacc-glaucoma-scan.hf.space/ --environment live
+python scripts/measure_performance.py --base-url https://abhishek-1-gglacc-glaucofuse.hf.space --environment live --allow-live-load --only ping load sleep metrics
+python scripts/bench_predict.py --base-url https://abhishek-1-gglacc-glaucofuse.hf.space/ --environment live
 python scripts/build_pdf.py --only PERFORMANCE.md
 ```

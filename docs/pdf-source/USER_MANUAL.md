@@ -3,7 +3,7 @@ doc: User Manual and Sample Tests
 order: 3
 title: GlaucoFuse
 subtitle: How to use every feature, with real sample inputs and outputs
-version: 1.0.2
+version: 1.0.3
 date: 2026-12-21
 author: K. Abhishek
 status: success
@@ -28,10 +28,10 @@ Upload a colour fundus photo, an OCT optic-nerve-head volume, clinical values, o
 # 2. Getting started
 | What | Link or command | Notes |
 |---|---|---|
-| Live app | <https://abhishek-1-gglacc-glaucoma-scan.hf.space/> | Public, no login. The first visit after 48 h idle wakes the Space |
-| Space page | <https://huggingface.co/spaces/abhishek-1-gglacc/glaucoma-scan> | Logs and status |
+| Live app | <https://abhishek-1-gglacc-glaucofuse.hf.space/> | Public, no login. The first visit after 48 h idle wakes the Space |
+| Space page | <https://huggingface.co/spaces/abhishek-1-gglacc/glaucofuse> | Logs and status |
 | Local app | `GLAUCOFUSE_WEIGHTS=.weights/dist python gradio_app.py`, then <http://127.0.0.1:7860> | Weights download from the HF repo if `GLAUCOFUSE_WEIGHTS` is not set |
-| API from Python | `Client("https://abhishek-1-gglacc-glaucoma-scan.hf.space/").predict(..., api_name="/predict")` | `pip install gradio_client` |
+| API from Python | `Client("https://abhishek-1-gglacc-glaucofuse.hf.space/").predict(..., api_name="/predict")` | `pip install gradio_client` |
 
 **Logins:** none.
 

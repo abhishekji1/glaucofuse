@@ -2,7 +2,7 @@
 
 **One gated network that scores glaucoma from any mix of a fundus photo, an OCT volume and clinical values, and shows the optic-nerve measurements behind its answer.**
 
-[![Live demo](https://img.shields.io/badge/live%20demo-Hugging%20Face%20Space-yellow.svg)](https://abhishek-1-gglacc-glaucoma-scan.hf.space/)
+[![Live demo](https://img.shields.io/badge/live%20demo-Hugging%20Face%20Space-yellow.svg)](https://abhishek-1-gglacc-glaucofuse.hf.space/)
 [![CI](https://github.com/abhishekji1/glaucofuse/actions/workflows/ci.yml/badge.svg)](https://github.com/abhishekji1/glaucofuse/actions/workflows/ci.yml)
 [![live-check](https://github.com/abhishekji1/glaucofuse/actions/workflows/live-check.yml/badge.svg)](https://github.com/abhishekji1/glaucofuse/actions/workflows/live-check.yml)
 [![Licence: MIT (code)](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
@@ -10,7 +10,7 @@
 
 [![GlaucoFuse demo: fundus photo in, glaucoma probability, gates and cup-to-disc measurements out](docs/media/demo.gif)](https://github.com/abhishekji1/glaucofuse/releases/download/v1.0.1/demo.mp4)
 
-**[Try it live](https://abhishek-1-gglacc-glaucoma-scan.hf.space/)** · **[Watch the full demo (56 s)](https://github.com/abhishekji1/glaucofuse/releases/download/v1.0.1/demo.mp4)** · [User manual and sample tests](https://github.com/abhishekji1/glaucofuse/releases/download/v1.0.1/03_GlaucoFuse_User_Manual_and_Sample_Tests.pdf) · [Performance](https://github.com/abhishekji1/glaucofuse/releases/download/v1.0.1/04_GlaucoFuse_Performance_Metrics.pdf) · [Blueprint](https://github.com/abhishekji1/glaucofuse/releases/download/v1.0.1/01_GlaucoFuse_Project_Blueprint.pdf)
+**[Try it live](https://abhishek-1-gglacc-glaucofuse.hf.space/)** · **[Watch the full demo (56 s)](https://github.com/abhishekji1/glaucofuse/releases/download/v1.0.1/demo.mp4)** · [User manual and sample tests](https://github.com/abhishekji1/glaucofuse/releases/download/v1.0.1/03_GlaucoFuse_User_Manual_and_Sample_Tests.pdf) · [Performance](https://github.com/abhishekji1/glaucofuse/releases/download/v1.0.1/04_GlaucoFuse_Performance_Metrics.pdf) · [Blueprint](https://github.com/abhishekji1/glaucofuse/releases/download/v1.0.1/01_GlaucoFuse_Project_Blueprint.pdf)
 
 Real output from the live app (sample T3: the PAPILA-286 glaucoma photo with its clinical record): **Glaucoma suspected, probability 0.964**, branches F1 + F2 + CLIN + FBM, about 6 s on the free CPU Space. An OCT volume takes about 45 s.
 

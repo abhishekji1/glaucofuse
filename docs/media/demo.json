@@ -1,5 +1,5 @@
 {
-  "base_url": "https://abhishek-1-gglacc-glaucoma-scan.hf.space",
+  "base_url": "https://abhishek-1-gglacc-glaucofuse.hf.space",
   "viewport": {"width": 1280, "height": 720},
   "headers": {},
   "blur": [],
@@ -24,7 +24,7 @@
     {"id": "shot-clin", "screenshot": "result_clinical.png"},
     {"id": "about", "click": {"text": "About the model, data and limits"}, "caption": "Model card: cross-validated AUCs, data, licences and limits", "wait": 2},
     {"id": "scroll3", "scroll": "bottom", "wait": 5},
-    {"id": "outro", "scroll": "top", "caption": "Try it live: abhishek-1-gglacc-glaucoma-scan.hf.space", "wait": 4}
+    {"id": "outro", "scroll": "top", "caption": "Try it live: abhishek-1-gglacc-glaucofuse.hf.space", "wait": 4}
   ],
   "hero": {"from": "upload", "seconds": 15, "speed": 1.0},
   "gif": {"width": 960, "fps": 10, "max_mb": 5},

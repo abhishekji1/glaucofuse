@@ -1,7 +1,7 @@
 """Capture real sample tests from the running app over the Gradio API (file inputs included).
 
   python scripts/capture_gradio_samples.py --base-url http://127.0.0.1:7861/ --environment local
-  python scripts/capture_gradio_samples.py --base-url https://abhishek-1-gglacc-glaucoma-scan.hf.space/ --environment live
+  python scripts/capture_gradio_samples.py --base-url https://abhishek-1-gglacc-glaucofuse.hf.space/ --environment live
 
 Writes docs/pdf-source/samples_<env>.md and samples_<env>.json. Outputs are never edited by hand.
 """
