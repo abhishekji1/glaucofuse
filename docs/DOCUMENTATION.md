@@ -116,7 +116,7 @@ Data: SMDG-19 fundus (4,586 hold-out images, 15 sources; Kaggle, licence "other"
 | `tests/test_models.py` (14) | Network shapes, fusion with missing branches, preprocessing, RNFL sectors, clinical parsing, proxy-hop rate-limit key, image/OCT input guards | pass, CI and local, 2026-12-21 | random weights |
 | `tests/test_weights.py` (3) | Real bundle loads, end-to-end predictions on the samples | pass locally 2026-12-21 | real weights |
 | `scripts/validate_parity.py` | Package vs research caches | pass (diffs ≤ 1.9e-6) | real |
-| `scripts/capture_gradio_samples.py` (13 cases) | Every feature, edge and error case over HTTP | 13/13 local and live, 2026-12-21 | live |
+| `scripts/capture_gradio_samples.py` (13 cases) | Every feature, edge and error case over HTTP | 13/13 local 2026-12-21, live 2026-12-23 | live |
 | Browser check (Playwright) | Clinical accordion: empty fields imputed, IOP 0 refused | pass 2026-12-21 | local |
 
 # 13. Deployment and CI/CD

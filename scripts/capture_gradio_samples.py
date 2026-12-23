@@ -8,6 +8,7 @@ Writes docs/pdf-source/samples_<env>.md and samples_<env>.json. Outputs are neve
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import time
 from pathlib import Path
@@ -16,7 +17,7 @@ from gradio_client import Client, handle_file
 
 ROOT = Path(__file__).resolve().parent.parent
 S = ROOT / "samples"
-PAPILA_RAW = ROOT.parent / "Phase-2/Dataset/PAPILA/PAPILA/FundusImages/RET002OD.jpg"
+PAPILA_RAW = Path(os.environ.get("PAPILA_RAW") or ROOT.parent / "Phase-2/Dataset/PAPILA/PAPILA/FundusImages/RET002OD.jpg")  # not in the repo
 
 
 def cases():
@@ -39,6 +40,8 @@ def cases():
     ]
     if PAPILA_RAW.exists():
         c.insert(7, ("T7b", "Edge case: raw camera photo", "Full-resolution PAPILA photo RET002OD.jpg (2576 x 1934), auto-cropped", dict(fundus=PAPILA_RAW, eye="OD"), None))
+    else:
+        print("SKIPPED T7b: raw PAPILA photo not found; set PAPILA_RAW to its path")
     return c, none9
 
 
@@ -47,7 +50,6 @@ def main():
     ap.add_argument("--base-url", required=True); ap.add_argument("--environment", default="local")
     ap.add_argument("--token-env", default=None, help="env var holding an HF token for a private Space")
     a = ap.parse_args()
-    import os
     kw = {"hf_token": os.environ[a.token_env]} if a.token_env else {}
     cl = Client(a.base_url, verbose=False, **kw)
     status = cl.predict(api_name="/status")
