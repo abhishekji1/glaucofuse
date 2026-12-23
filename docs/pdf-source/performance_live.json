@@ -136,8 +136,8 @@
       "split": "patient-grouped 10-fold OOF",
       "modified": "2026-12-20",
       "values": {
-        "auc.fundus_gated_fusion_SMDG_4586": 0.96,
-        "auc.fundus_without_single_class_sources": 0.898,
+        "auc.fundus_gated_fusion_SMDG_4487_without_copies": 0.962,
+        "auc.fundus_without_single_class_sources": 0.901,
         "auc.oct_gru_1110_volumes": 0.91,
         "auc.oct_gru_plus_rnfl_biomarkers": 0.925,
         "auc.papila_fundus_fusion_410_eyes": 0.902,

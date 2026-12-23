@@ -28,7 +28,7 @@ from glaucofuse.bundle import BUNDLE_NAME, RETFOUND_NAME
 from glaucofuse.pipeline import GlaucoFuse
 
 HERE = Path(__file__).resolve().parent
-VERSION = "1.0.2"
+VERSION = "1.0.3"
 WEIGHTS_REPO = os.getenv("WEIGHTS_REPO", "abhishek-1-gglacc/glaucofuse-weights")
 USE_GPU = os.getenv("USE_GPU", "0") == "1"
 torch.set_num_threads(int(os.getenv("TORCH_THREADS", str(min(4, os.cpu_count() or 2)))))
@@ -161,7 +161,10 @@ INTRO = """# GlaucoFuse — anatomy-grounded gated fusion for glaucoma detection
 Upload **any subset** of a colour fundus photo, an OCT optic-nerve-head volume and clinical values. One gated network
 combines whatever is present (missing inputs use learned placeholders) and reports the probability of glaucoma together
 with the measurements behind it: cup-to-disc ratios and neuroretinal rim from a disc/cup segmenter, and RNFL thickness
-from the OCT volume. Model: *grand fusion v2.3* (K. Abhishek, Dr. S. Sudha, CEG, Anna University)."""
+from the OCT volume. Model: *grand fusion v2.3* (K. Abhishek, Dr. S. Sudha, CEG, Anna University).
+
+**For academic and research use only; not a medical device.** This website gives access only to the inference front end.
+The authors do not have permission to share data, so the training datasets are not provided."""
 
 with gr.Blocks(title="GlaucoFuse — glaucoma detection") as demo:
     gr.Markdown(INTRO)

@@ -14,9 +14,9 @@
 
 Real output from the live app (sample T3: the PAPILA-286 glaucoma photo with its clinical record): **Glaucoma suspected, probability 0.964**, branches F1 + F2 + CLIN + FBM, about 6 s on the free CPU Space. An OCT volume takes about 45 s.
 
-This repository is the deployable form of the journal work *"Anatomy-grounded gated fusion for modality-incomplete glaucoma detection from unpaired fundus, OCT and clinical cohorts"* (K. Abhishek, Dr. S. Sudha, College of Engineering Guindy, Anna University). The research models, trained in separate Kaggle notebooks, are combined here into one Python package and **one weight file**. The pipeline reproduces the notebooks' outputs: the fundus probabilities are identical to the cached Kaggle values within 2 × 10⁻⁶ (see [Verification](#verification)).
+This repository is the deployable form of the journal work *"Complementary, redundant or counterproductive? Anatomy-grounded biomarkers and deep encoders for glaucoma detection across unpaired cohorts"* (K. Abhishek, Dr. S. Sudha, College of Engineering Guindy, Anna University). The research models, trained in separate Kaggle notebooks, are combined here into one Python package and **one weight file**. The pipeline reproduces the notebooks' outputs: the fundus probabilities are identical to the cached Kaggle values within 2 × 10⁻⁶ (see [Verification](#verification)).
 
-> Research prototype. Not a medical device and not for diagnosis.
+> Research prototype, for academic and research use only. Not a medical device and not for diagnosis. The authors do not have permission to share data: the website gives access only to the inference front end, not to the training datasets.
 
 ## What it does
 
@@ -41,15 +41,15 @@ clinical ───► median impute ─► LightGBM leaves + MLP ─► CLIN ─
 
 | Setting | AUC |
 |---|---|
-| Fundus, gated fusion (SMDG hold-out pool, 4,586 images) | 0.960 |
-| Fundus, excluding single-class sources | 0.898 |
+| Fundus, gated fusion (SMDG hold-out pool without copies, 4,487 images) | 0.962 |
+| Fundus, excluding single-class sources | 0.901 |
 | OCT, GRU alone (1,110 volumes, 624 patients) | 0.910 |
 | OCT, GRU + RNFL biomarkers | 0.925 |
 | PAPILA fundus fusion / + clinical (410 eyes) | 0.902 / 0.899 |
 | External KEH (1,544 images), fundus biomarkers | 0.894 |
 | External KEH, F1 as supplied → with the disc-crop "canvas" option | 0.348 → 0.801 |
 
-The deployed checkpoint is the full-data refit (`gated_grand_fulldata.pt`), so the table comes from the cross-validated runs and not from this exact checkpoint. The training cohorts are unpaired (no patient has both fundus and OCT), so **same-patient fundus + OCT fusion is untested**, and the app warns when both are supplied. The F1 encoder is also sensitive to JPEG re-compression (the PAPILA-286 sample scores 0.75 as PNG and 0.41 after saving it as JPEG quality 95), so upload original files.
+The deployed checkpoint is the full-data refit (`gated_grand_fulldata.pt`), so the table comes from the cross-validated runs and not from this exact checkpoint. The fundus rows leave out 99 pool images that copy a development image; the refit used the whole pool of 4,586. The training cohorts are unpaired (no patient has both fundus and OCT), so **same-patient fundus + OCT fusion is untested**, and the app warns when both are supplied. The F1 encoder is also sensitive to JPEG re-compression (the PAPILA-286 sample scores 0.75 as PNG and 0.41 after saving it as JPEG quality 95), so upload original files.
 
 ## Quick start (local)
 
@@ -70,7 +70,7 @@ r = gf.predict(fundus="samples/fundus_glaucoma_PAPILA-286.png", eye="OD",
 print(r.probability, r.branches_used, r.fundus_biomarkers["vcdr"])
 ```
 
-**Weights.** `glaucofuse_v2.3.pt` (546 MB) holds every trained component as plain tensors, numbers and strings: the encoders, segmenters, RNFL models, GRU, clinical MLP, LightGBM model text, imputers, scalers and fusion head. It loads with `torch.load(weights_only=True)` and has no dependency on the scikit-learn version. `retfound_oct_encoder_fp16.pt` (607 MB) is the RETFound-OCT encoder alone. Both sit in a private Hugging Face model repo; ask the author for access. `scripts/build_bundle.py` rebuilds them from the research outputs.
+**Weights.** `glaucofuse_v2.3.pt` (546 MB) holds every trained component as plain tensors, numbers and strings: the encoders, segmenters, RNFL models, GRU, clinical MLP, LightGBM model text, imputers, scalers and fusion head. It loads with `torch.load(weights_only=True)` and has no dependency on the scikit-learn version. `retfound_oct_encoder_fp16.pt` (607 MB) is the RETFound-OCT encoder alone. Both sit in a private Hugging Face model repo and are not distributed; use the [live app](https://abhishek-1-gglacc-glaucofuse.hf.space/) to run the model. `scripts/build_bundle.py` rebuilds them from the research outputs.
 
 ## Verification
 
@@ -104,4 +104,6 @@ docs/                    documentation sources, demo media; PDFs are attached to
 
 ## Data, licences and use
 
-The code is MIT. The trained weights inherit non-commercial terms from their training data and backbone: the Maetschke et al. OCT volumes (Zenodo 1481223, CC BY-NC 4.0) and RETFound-OCT (Zhou et al., *Nature* 2023, CC BY-NC 4.0). The fundus data come from SMDG-19 (Kiefer et al.) and PAPILA (Kovalyk et al., *Scientific Data* 2022). The sample files in `samples/` are redistributed with attribution for demonstration only. Use the model for non-commercial research only.
+**Data.** The authors do not have permission to share data. The website gives access only to the inference front end, for academic and research use; it does not provide the datasets the models were trained on.
+
+**Licences.** The code is MIT. The trained weights inherit non-commercial terms from their training data and backbone: the Maetschke et al. OCT volumes (Zenodo 1481223, CC BY-NC 4.0) and RETFound-OCT (Zhou et al., *Nature* 2023, CC BY-NC 4.0). The fundus data come from SMDG-19 (Kiefer et al.) and PAPILA (Kovalyk et al., *Scientific Data* 2022). The four files in `samples/` are single items from the public PAPILA and Maetschke datasets, credited to their authors and included only to demonstrate the app. Use the app and the model for non-commercial academic and research purposes only.

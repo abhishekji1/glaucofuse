@@ -3,8 +3,8 @@ doc: User Manual and Sample Tests
 order: 3
 title: GlaucoFuse
 subtitle: How to use every feature, with real sample inputs and outputs
-version: 1.0.4
-date: 2026-12-21
+version: 1.0.5
+date: 2026-12-23
 author: K. Abhishek
 status: success
 ---
@@ -19,7 +19,7 @@ Upload a colour fundus photo, an OCT optic-nerve-head volume, clinical values, o
 | OCT volume analysis | RETFound-OCT + Bi-GRU score and a predicted RNFL thickness map with sector values | "OCT volume, .npy" box | working |
 | Clinical values | Age, sex, refraction, lens status, IOP, corneal thickness, axial length; empty fields are imputed | "Clinical values" section | working (fixed in 1.0.1) |
 | Any combination | One gated model combines whatever is present | any of the above together | working; fundus + OCT shows a warning |
-| Examples | Four ready inputs from the public cohorts | "Examples" table | working |
+| Examples | Four ready inputs, single files credited to the public PAPILA and Maetschke datasets | "Examples" table | working |
 | API | `/predict` and `/status` for scripts | "Use via API" link at the bottom of the page | working |
 
 > [!LAYMAN]
@@ -109,7 +109,8 @@ Local and live probabilities agree to within 1.8e-6.
 # 7. Limits for users
 - 60 analyses per hour per visitor; 2 run at a time and up to 32 wait in the queue.
 - Fundus image up to 15 MB; OCT volume up to 64 MB.
-- Non-commercial research use only (data and RETFound licences).
+- Academic and research use only, non-commercial (data and RETFound licences).
+- The authors do not have permission to share data. This website gives access only to the inference front end, for academic and research use; it does not provide the datasets the models were trained on.
 
 # 8. Troubleshooting and FAQ
 **The page says the Space is starting.**

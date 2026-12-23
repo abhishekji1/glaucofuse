@@ -92,7 +92,7 @@ def main():
     bundle = {
         "meta": {
             "format": "glaucofuse-bundle/1", "version": "2.3", "created": time.strftime("%Y-%m-%d %H:%M:%S"),
-            "title": "Anatomy-grounded gated fusion for modality-incomplete glaucoma detection",
+            "title": "Complementary, redundant or counterproductive? Anatomy-grounded biomarkers and deep encoders for glaucoma detection across unpaired cohorts",
             "branches": dict(zip(M.MOD_NAMES, M.DIMS)), "fbm_cols": M.FBM_COLS, "obm_cols": M.OBM_COLS,
             "clinical_columns": man23["clinical_schema"]["columns"],
             "clinical_coding": {"gender": "0 = male, 1 = female (PAPILA)", "phakic_pseudophakic": "0 = phakic, 1 = pseudophakic",

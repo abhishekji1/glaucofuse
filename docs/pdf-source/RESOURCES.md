@@ -3,8 +3,8 @@ doc: Resources and Quotas
 order: 2
 title: GlaucoFuse
 subtitle: Every service, model, tool and account the project uses, and its limits
-version: 1.0.4
-date: 2026-12-21
+version: 1.0.5
+date: 2026-12-23
 author: K. Abhishek
 status: success
 ---
@@ -21,6 +21,8 @@ status: success
 
 > [!LAYMAN]
 > This is the list of everything the project borrows from outside services, and how much of each it may use before it has to wait or pay. Everything here is on a free plan.
+
+**Data and access.** The authors do not have permission to share data. The website gives access only to the inference front end, for academic and research use; it does not provide the datasets the models were trained on.
 
 # 2. Component map: what is used for what
 | Component | Job | Service, model or tool | Why this one |

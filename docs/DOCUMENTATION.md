@@ -1,13 +1,13 @@
 ---
 title: GlaucoFuse
 subtitle: Gated fusion of fundus, OCT and clinical data for glaucoma detection
-version: 1.0.4
-date: 2026-12-21
+version: 1.0.5
+date: 2026-12-23
 author: K. Abhishek
 ---
 
 # 1. Overview
-GlaucoFuse packages the journal model *grand fusion v2.3* ("Anatomy-grounded gated fusion for modality-incomplete glaucoma detection from unpaired fundus, OCT and clinical cohorts", K. Abhishek and Dr. S. Sudha, CEG, Anna University) as one Python package, one weight bundle and a Gradio web app. Users give any subset of a colour fundus photo, an OCT optic-nerve-head volume and clinical values. They get a glaucoma probability, per-branch gates, cup-to-disc and rim biomarkers, and an RNFL thickness map. Status: deployed and verified at <https://abhishek-1-gglacc-glaucofuse.hf.space/>; code at <https://github.com/abhishekji1/glaucofuse>.
+GlaucoFuse packages the journal model *grand fusion v2.3* ("Complementary, redundant or counterproductive? Anatomy-grounded biomarkers and deep encoders for glaucoma detection across unpaired cohorts", K. Abhishek and Dr. S. Sudha, CEG, Anna University) as one Python package, one weight bundle and a Gradio web app. Users give any subset of a colour fundus photo, an OCT optic-nerve-head volume and clinical values. They get a glaucoma probability, per-branch gates, cup-to-disc and rim biomarkers, and an RNFL thickness map. Status: deployed and verified at <https://abhishek-1-gglacc-glaucofuse.hf.space/>; code at <https://github.com/abhishekji1/glaucofuse>.
 
 # 2. Version history
 | Version | Date | Change | Sections updated |
@@ -17,6 +17,7 @@ GlaucoFuse packages the journal model *grand fusion v2.3* ("Anatomy-grounded gat
 | 1.0.2 | 2026-12-21 | GitHub secret `HF_TOKEN` and variables set; CI deploys on push and on manual runs (workflow_dispatch); first CI deploy and live-check green | 3, 13, 16 |
 | 1.0.3 | 2026-12-21 | Space renamed from `glaucoma-scan` to `abhishek-1-gglacc/glaucofuse` (new app URL; old direct link returns 404, the Hub page redirects); GitHub variables, links and demo video updated; sample tests re-run live; empty leftover repo `geekyplaystore/glaucofuse-weights` deleted | 3, 13, 16 |
 | 1.0.4 | 2026-12-21 | Co-author credited as Dr. S. Sudha in the app header (app 1.0.2), README, documents and demo video | 1, 16 |
+| 1.0.5 | 2026-12-23 | Paper title updated; data and access statement added everywhere (inference front end only, academic and research use, no training data); fundus AUCs updated to the paper's copy-free values (0.962 and 0.901); app 1.0.3; GitHub homepage link corrected | 1, 11, 12, 16 |
 
 # 3. Requirements and scope
 Request: study the journal folders (Journal, Journal Version v1 and v2), combine all models into a single file for easier use, and create and deploy the project on GitHub (public) and a website.
@@ -105,7 +106,9 @@ Not applicable: the app calls no language model.
 | Gradio API | `/status` | Health and versions | none | `{"status": "ok", "app_version", "model", "branches", "gpu", "load_seconds"}` |
 
 # 11. Data and models
-Data: SMDG-19 fundus (4,586 hold-out images, 15 sources; Kaggle, licence "other"), PAPILA (410 eyes; figshare 14798004), Maetschke Cirrus ONH OCT (1,110 volumes; Zenodo 1481223, CC BY-NC 4.0). The cohorts are unpaired. Models: grand fusion v2.3 full-data refit (`glaucofuse_v2.3.pt`, 546.3 MB) and RETFound-OCT (CC BY-NC 4.0, `retfound_oct_encoder_fp16.pt`, 606.7 MB); `MANIFEST.json` lists their sizes, SHA-256 checksums and licences. Cross-validated AUCs (patient-grouped 10-fold, out-of-fold): fundus 0.960, OCT GRU 0.910, OCT + RNFL 0.925, PAPILA fusion 0.902, external KEH biomarkers 0.894.
+**Data and access statement.** The authors do not have permission to share data. The website gives access only to the inference front end, for academic and research use; it does not provide the datasets the models were trained on. The four example inputs are single files from the public PAPILA and Maetschke datasets, credited to their authors, and are there only to show how the app works. The weights are kept in a private repo and are not distributed.
+
+Data: SMDG-19 fundus (4,586 hold-out images, 15 sources; Kaggle, licence "other"), PAPILA (410 eyes; figshare 14798004), Maetschke Cirrus ONH OCT (1,110 volumes; Zenodo 1481223, CC BY-NC 4.0). The cohorts are unpaired. Models: grand fusion v2.3 full-data refit (`glaucofuse_v2.3.pt`, 546.3 MB) and RETFound-OCT (CC BY-NC 4.0, `retfound_oct_encoder_fp16.pt`, 606.7 MB); `MANIFEST.json` lists their sizes, SHA-256 checksums and licences. Cross-validated AUCs (patient-grouped 10-fold, out-of-fold): fundus 0.962 (4,487 images, without the 99 copies of development images), OCT GRU 0.910, OCT + RNFL 0.925, PAPILA fusion 0.902, external KEH biomarkers 0.894.
 
 # 12. Testing
 | Suite | What it covers | Result (date) | Mocked or live |

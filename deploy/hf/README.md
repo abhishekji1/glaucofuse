@@ -12,5 +12,7 @@ license: cc-by-nc-4.0
 short_description: Gated fusion of fundus, OCT and clinical data for glaucoma
 ---
 
-GlaucoFuse: anatomy-grounded gated fusion for modality-incomplete glaucoma detection (fundus photo, OCT volume, clinical values; any subset).
-Research prototype, not a medical device. Code: https://github.com/abhishekji1/glaucofuse · weights: private model repo
+GlaucoFuse: anatomy-grounded biomarkers and deep encoders, combined by gated fusion, for glaucoma detection (fundus photo, OCT volume, clinical values; any subset).
+Research prototype for academic and research use only, not a medical device. The authors do not have permission to share data. This Space gives access only to the inference front end, for academic and research use; it does not provide the datasets the models were trained on.
+
+Code: https://github.com/abhishekji1/glaucofuse · weights: private model repo

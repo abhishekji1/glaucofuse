@@ -3,8 +3,8 @@ doc: Performance Metrics
 order: 4
 title: GlaucoFuse
 subtitle: How fast it answers, how much load it takes, when it sleeps, and how well its models score
-version: 1.0.4
-date: 2026-12-21
+version: 1.0.5
+date: 2026-12-23
 author: K. Abhishek
 status: success
 ---
@@ -23,7 +23,7 @@ status: success
 | Sleeps after | n/a | 48 h without visitors | |
 | Wake-up (cold start) | n/a | not measured (the Space was awake) | |
 | Model start-up (weights load) | 17.0 s | 9.6 s (after download) | |
-| Main model score | fundus gated fusion AUC 0.960 (10-fold OOF, 4,586 images) | | paper |
+| Main model score | fundus gated fusion AUC 0.962 (10-fold OOF, 4,487 images) | | paper |
 
 > [!LAYMAN]
 > The page opens in about a quarter of a second from the live site. A retina photo takes about 6 seconds to analyse, an OCT scan about 45 seconds. Twenty people loading the page at once were all served without errors. Four people analysing photos at the same moment all had results within 16 seconds. If nobody visits for two days the site sleeps, and the next visitor waits while it starts again.
@@ -77,12 +77,12 @@ The page and API front end are not the bottleneck: 20 concurrent users got the p
 None: the app calls no language model.
 
 ## 6.2 Model quality
-Cross-validated results from the manuscript (patient-grouped 10-fold, out-of-fold). The deployed weights are the full-data refit, so these figures describe the method, not this exact checkpoint on a held-out set.
+Cross-validated results from the manuscript (patient-grouped 10-fold, out-of-fold). The deployed weights are the full-data refit, so these figures describe the method, not this exact checkpoint on a held-out set. The fundus rows leave out 99 pool images that copy a development image. The authors do not have permission to share data. The website gives access only to the inference front end, for academic and research use; it does not provide the datasets the models were trained on.
 
 | Model | Task | Split and size | Metric | Value | Baseline or target |
 |---|---|---|---|---|---|
-| Gated fusion, fundus branches | glaucoma vs normal | SMDG-19 hold-out pool, 4,586 images, 15 sources | AUC | 0.960 | |
-| Same, without single-class sources | | subset | AUC | 0.898 | |
+| Gated fusion, fundus branches | glaucoma vs normal | SMDG-19 hold-out pool without copies, 4,487 images, 15 sources | AUC | 0.962 | |
+| Same, without single-class sources | | subset | AUC | 0.901 | |
 | OCT GRU | | Maetschke, 1,110 volumes | AUC | 0.910 | |
 | OCT GRU + RNFL biomarkers (stacked) | | same | AUC | 0.925 | GRU alone 0.910 |
 | PAPILA fundus fusion / + clinical | | 410 eyes | AUC | 0.902 / 0.899 | |

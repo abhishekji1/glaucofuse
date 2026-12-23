@@ -6,16 +6,18 @@
 
 | Input | AUC |
 |---|---|
-| Fundus (gated fusion, 4,586 images) | 0.960 |
-| Fundus, without single-class sources | 0.898 |
+| Fundus (gated fusion, 4,487 images without copies) | 0.962 |
+| Fundus, without single-class sources | 0.901 |
 | OCT GRU alone (1,110 volumes) | 0.910 |
 | OCT GRU + RNFL biomarkers (stacked) | 0.925 |
 | PAPILA fundus fusion / + clinical (410 eyes) | 0.902 / 0.899 |
 | External KEH, fundus biomarkers (1,544 images) | 0.894 |
 | External KEH, F1 as supplied / disc-crop "canvas" fix | 0.348 / 0.801 |
 
-The deployed weights are the full-data refit (`gated_grand_fulldata.pt`); the numbers above come from the cross-validated runs, not from this exact checkpoint.
+The deployed weights are the full-data refit (`gated_grand_fulldata.pt`); the numbers above come from the cross-validated runs, not from this exact checkpoint. The fundus figures leave out 99 pool images that copy a development image; the refit used the whole pool.
 
 **Limits.** Research prototype, not a medical device. Tight optic-disc crops from other cameras need the *Optic-disc crop* option (the external test showed that F1 fails on them as supplied). OCT input must be a Cirrus-style ONH cube (B-scans x depth x A-scans, e.g. 64 x 128 x 64). Clinical values follow the PAPILA coding; missing values are imputed with training medians. Sample inputs come from the training cohorts, so their scores are optimistic. F1 is sensitive to re-compression: saving the PAPILA-286 sample as JPEG (quality 95) lowers F1 from 0.67 to 0.39 and the fused score from 0.75 to 0.41, so upload original files (or PNG), not re-saved copies.
 
-**Data and licences.** Fundus: SMDG-19 (Kiefer et al., Kaggle `deathtrooper/multichannel-glaucoma-benchmark-dataset`) and PAPILA (Kovalyk et al., Scientific Data 2022, figshare 14798004). OCT: Maetschke et al. 2019, Zenodo 1481223 (CC BY-NC 4.0). RETFound-OCT weights: Zhou et al., Nature 2023 (CC BY-NC 4.0). Because of these non-commercial terms, the model and this demo are for non-commercial research use only.
+**Data and access.** The authors do not have permission to share data. This website gives access only to the inference front end, for academic and research use; it does not provide the datasets the models were trained on. The four example inputs are single files from the public PAPILA and Maetschke datasets, credited to their authors, and are there only to show how the app works.
+
+**Sources and licences.** Fundus: SMDG-19 (Kiefer et al., Kaggle `deathtrooper/multichannel-glaucoma-benchmark-dataset`) and PAPILA (Kovalyk et al., Scientific Data 2022, figshare 14798004). OCT: Maetschke et al. 2019, Zenodo 1481223 (CC BY-NC 4.0). RETFound-OCT weights: Zhou et al., Nature 2023 (CC BY-NC 4.0). Because of these non-commercial terms, the model and this demo are for non-commercial academic and research use only.

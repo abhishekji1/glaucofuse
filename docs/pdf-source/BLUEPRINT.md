@@ -3,14 +3,14 @@ doc: Project Blueprint
 order: 1
 title: GlaucoFuse
 subtitle: Gated fusion of fundus, OCT and clinical data for glaucoma detection, packaged and deployed as a web app
-version: 1.0.4
-date: 2026-12-21
+version: 1.0.5
+date: 2026-12-23
 author: K. Abhishek
 status: success
 ---
 
 # 1. Summary
-GlaucoFuse turns the research model from the journal paper "Anatomy-grounded gated fusion for modality-incomplete glaucoma detection from unpaired fundus, OCT and clinical cohorts" (K. Abhishek, Dr. S. Sudha, CEG, Anna University) into one installable package and a public web app. A user uploads any subset of a colour fundus photo, an OCT optic-nerve-head volume and clinical values. The app returns a glaucoma probability, the weight each input received, and the measurements behind it: cup-to-disc ratios and rim widths from the fundus photo, and RNFL thickness from the OCT. It runs locally (`python gradio_app.py`) and live at <https://abhishek-1-gglacc-glaucofuse.hf.space/>. The code is public at <https://github.com/abhishekji1/glaucofuse>.
+GlaucoFuse turns the research model from the journal paper "Complementary, redundant or counterproductive? Anatomy-grounded biomarkers and deep encoders for glaucoma detection across unpaired cohorts" (K. Abhishek, Dr. S. Sudha, CEG, Anna University) into one installable package and a public web app. A user uploads any subset of a colour fundus photo, an OCT optic-nerve-head volume and clinical values. The app returns a glaucoma probability, the weight each input received, and the measurements behind it: cup-to-disc ratios and rim widths from the fundus photo, and RNFL thickness from the OCT. It runs locally (`python gradio_app.py`) and live at <https://abhishek-1-gglacc-glaucofuse.hf.space/>. The code is public at <https://github.com/abhishekji1/glaucofuse>.
 
 > [!LAYMAN]
 > Think of a panel of specialists: one reads the retina photo, one reads the OCT scan, one reads the patient's notes. A chairperson listens to whoever is present, gives more weight to the more convincing one, and gives a single verdict, explaining which measurements led there. If a specialist is absent, the chairperson still decides with the others.
@@ -23,7 +23,7 @@ Written by OmniAgent from the request on 2026-12-20. No owner blueprint was supp
 | Request | Look into the journal folders, combine all models into a single package, and create and deploy the project on GitHub (public) and a website |
 | Tier | L: six trained networks to consolidate and check against the research outputs, a web app, deployment, and CI |
 | Blueprint coverage | not a blueprint run |
-| Current status | success, last verified on the live Space on 2026-12-21 (13/13 sample tests) |
+| Current status | success, last verified on the live Space on 2026-12-23 (13/13 sample tests) |
 
 # 3. Goals, scope and acceptance criteria
 ## 3.1 Goals
@@ -131,6 +131,8 @@ A request goes from the browser (or the Gradio API) to `gradio_app.py`. There it
 | AWS EC2 | Costs money; the CPU Space is fast enough for a demo |
 
 # 6. Data
+**Data and access statement.** The authors do not have permission to share data. The website gives access only to the inference front end, for academic and research use; it does not provide the datasets the models were trained on. The four example inputs are single files from the public PAPILA and Maetschke datasets, credited to their authors, and are there only to show how the app works.
+
 | Dataset or input | Source | Licence | Size | How it is used |
 |---|---|---|---|---|
 | SMDG-19 fundus | Kaggle `deathtrooper/multichannel-glaucoma-benchmark-dataset` | listed as "other" | 4,586 hold-out images, 15 sources | Fundus branches (training, in the research runs) |
@@ -152,7 +154,7 @@ The cohorts are unpaired: no patient has both fundus and OCT. A fundus + OCT req
 # 8. Deployment
 | Environment | URL | Hosting | Owner account (key name) | Status |
 |---|---|---|---|---|
-| Live | <https://abhishek-1-gglacc-glaucofuse.hf.space/> | HF Space cpu-basic | abhishek-1-gglacc (`HUGGINGFACE_FULL_ACCESS_API_KEY_1`) | running app 1.0.2 |
+| Live | <https://abhishek-1-gglacc-glaucofuse.hf.space/> | HF Space cpu-basic | abhishek-1-gglacc (`HUGGINGFACE_FULL_ACCESS_API_KEY_1`) | running app 1.0.3 |
 | Weights | huggingface.co/abhishek-1-gglacc/glaucofuse-weights (private) | HF model repo | same | 3 files uploaded |
 | Code | <https://github.com/abhishekji1/glaucofuse> | GitHub, public | abhishekji1 (gh CLI session) | CI green |
 | Local | <http://127.0.0.1:7861/> | owner PC | n/a | verified |
@@ -179,6 +181,7 @@ The cohorts are unpaired: no patient has both fundus and OCT. A fundus + OCT req
 | 1.0.2 | 2026-12-21 | GitHub secret and variables set; CI deploys on push and on manual runs, proved on a real push |
 | 1.0.3 | 2026-12-21 | Space renamed from glaucoma-scan to abhishek-1-gglacc/glaucofuse; links and demo updated; empty leftover weights repo deleted |
 | 1.0.4 | 2026-12-21 | Co-author credited as Dr. S. Sudha in the app header (app 1.0.2), documents, screenshots and demo video |
+| 1.0.5 | 2026-12-23 | Paper title updated; data and access statement added everywhere (inference front end only, academic and research use, no training data); fundus AUCs updated to the paper's copy-free values (0.962 and 0.901); app 1.0.3 |
 
 # 11. Sources
 - [Hugging Face Spaces overview (hardware)](https://huggingface.co/docs/hub/spaces-overview), checked 2026-12-21
